@@ -1,108 +1,281 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CasaDelDora</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15100c">
+<title>Casa del Dora</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#111;color:#fff;font-family:Arial,sans-serif}
-header{padding:25px 20px;text-align:center;background:linear-gradient(135deg,#e85a00,#ff9b16);color:#160b05}
-header h1{font-size:30px;margin:5px;font-weight:900}
-header p{margin:5px;font-size:12px;letter-spacing:3px}
-main{padding:20px;max-width:600px;margin:auto}
-h2{font-size:21px}
-.products{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.product{background:#202020;border:1px solid #393939;border-radius:14px;overflow:hidden}
-.product img{width:100%;height:130px;object-fit:cover;background:#333}
-.info{padding:12px}
-.info h3{margin:0 0 8px;font-size:16px}
-.price{color:#ff9b16;font-weight:bold}
-button{border:0;border-radius:9px;padding:12px;background:#ff8515;color:#170b00;font-weight:bold;cursor:pointer}
-.add{width:100%;margin-top:12px}
-.cart{margin-top:25px;padding:18px;background:#202020;border-radius:14px}
-.cartline{display:flex;justify-content:space-between;margin:12px 0}
-#total{font-size:21px;color:#ff9b16;font-weight:bold}
-#order{width:100%;margin-top:15px;font-size:16px}
-footer{text-align:center;color:#888;padding:25px;font-size:12px}
+:root{
+  color-scheme:dark;
+  --fond:#15100c; --carte:#211913; --creux:#2d231b; --trait:#40332a;
+  --texte:#fff5ea; --doux:#bda997; --orange:#ff8a1f; --encre:#1f0f02;
+  --arche:50% 50% 14px 14px / 40% 40% 14px 14px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fond);color:var(--texte);font:400 16px/1.45 "Bricolage Grotesque",system-ui,sans-serif;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+body:has(dialog[open]){overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--texte);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.1;text-wrap:balance}
+.page{max-width:680px;margin:auto;padding:0 16px}
+
+.haut{display:flex;align-items:center;gap:10px;padding:16px 0}
+.haut svg{width:30px;height:36px;flex:none}
+.haut strong{font-weight:800;font-size:20px;letter-spacing:-.02em}
+
+.accueil{position:relative;overflow:hidden;background:var(--orange);color:var(--encre);border-radius:22px;padding:26px 130px 26px 20px;min-height:156px;display:flex;flex-direction:column;justify-content:center}
+.accueil h1{font-size:clamp(27px,7.6vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.accueil p{margin-top:10px;font-size:15px;line-height:1.35}
+.accueil i{position:absolute;bottom:0;border-radius:999px 999px 0 0}
+.accueil i:nth-of-type(1){right:14px;width:116px;height:136px;background:#e56a00}
+.accueil i:nth-of-type(2){right:32px;width:80px;height:104px;background:#a84200}
+.accueil i:nth-of-type(3){right:50px;width:44px;height:72px;background:var(--encre)}
+
+.outils{position:sticky;top:0;z-index:5;background:var(--fond);padding:16px 0 12px}
+.recherche{width:100%;height:48px;border:1px solid var(--trait);border-radius:14px;background:var(--carte);padding:0 16px}
+.recherche::placeholder{color:var(--doux)}
+.cats{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:3px 16px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;height:44px;padding:0 16px;border-radius:99px;background:var(--creux);color:var(--doux);font-weight:600;font-size:15px}
+.cats [aria-pressed=true]{background:var(--texte);color:var(--encre)}
+
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:26px 14px;padding-top:8px}
+.produit{text-align:left;display:block;min-width:0;border-radius:var(--arche)}
+.visuel{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--arche);overflow:hidden;background:linear-gradient(#3a2a1e,#261b13)}
+.visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vide{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--doux);font-size:13px}
+.vide svg{width:34px;height:34px}
+.badge{position:absolute;left:10px;bottom:10px;background:var(--orange);color:var(--encre);font-weight:600;font-size:13px;padding:3px 10px;border-radius:99px}
+.badge.fin{background:var(--texte)}
+.epuise .visuel img,.epuise .vide{opacity:.4}
+.produit h3{font-size:17px;font-weight:600;margin-top:12px;overflow-wrap:anywhere}
+.produit .prix{display:block;margin-top:4px;color:var(--orange);font-weight:600}
+.produit:active .visuel{transform:scale(.98)}
+.visuel{transition:transform .15s}
+.rien{padding:50px 0;text-align:center;color:var(--doux)}
+
+.onglets{position:fixed;z-index:10;left:0;right:0;bottom:0;background:var(--carte);border-top:1px solid var(--trait);padding-bottom:env(safe-area-inset-bottom)}
+.onglets div{display:grid;grid-template-columns:repeat(3,1fr);max-width:680px;margin:auto}
+.onglets button{position:relative;height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--doux);font-size:13px;font-weight:600}
+.onglets button:focus-visible{outline-offset:-4px}
+.onglets svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.onglets [aria-current=page]{color:var(--orange)}
+.onglets b{position:absolute;top:7px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--orange);color:var(--encre);font-size:12px;line-height:20px;text-align:center}
+.vue h2{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:8px 0 12px}
+.recap{margin-top:8px;padding:18px;border-radius:20px;background:var(--carte)}
+.infos section{padding:18px 0;border-top:1px solid var(--trait)}
+.infos h3{font-size:18px;font-weight:600;margin-bottom:6px}
+.infos p{color:var(--doux);white-space:pre-line}
+.principal{width:100%;min-height:56px;border-radius:16px;background:var(--orange);color:var(--encre);font-weight:800;font-size:17px;padding:0 20px;display:flex;align-items:center;justify-content:center;gap:12px}
+.principal:active{background:#ff9d44}
+.principal:disabled{background:var(--creux);color:var(--doux);cursor:default}
+
+dialog{border:0;padding:0;color:inherit;background:var(--carte);width:100%;max-width:680px;max-height:92dvh;margin:auto auto 0;border-radius:24px 24px 0 0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:monte .25s cubic-bezier(.2,.8,.2,1)}
+dialog::backdrop{background:#000b}
+@keyframes monte{from{transform:translateY(60px);opacity:0}}
+.tete{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 6px 20px}
+.tete h2{font-size:23px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.rond{width:44px;height:44px;flex:none;border-radius:50%;background:var(--creux);font-size:20px;line-height:1}
+.corps{overflow-y:auto;padding:10px 20px 20px;overscroll-behavior:contain}
+.pied{padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--trait)}
+#fiche .visuel{width:min(56%,230px);margin:0 auto 20px}
+.desc{color:var(--doux);white-space:pre-line}
+fieldset{border:0;padding:0;margin:20px 0 0}
+legend{font-weight:600;padding:0;margin-bottom:10px}
+.formats{display:grid;gap:8px}
+.formats label{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 16px;border:1px solid var(--trait);border-radius:14px;cursor:pointer}
+.formats label:has(:checked){border-color:var(--orange);background:var(--creux)}
+.formats input{accent-color:var(--orange);width:18px;height:18px;margin:0;flex:none}
+.formats b{margin-left:auto;font-weight:600;white-space:nowrap}
+.achat{display:flex;gap:12px;align-items:center}
+.qte{display:flex;align-items:center;flex:none;background:var(--creux);border-radius:14px}
+.qte button{width:44px;height:44px;font-size:22px}
+.qte span{min-width:24px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.ligne{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--trait)}
+.ligne:last-child{border:0}
+.ligne>div:first-child{flex:1;min-width:0}
+.ligne h3{font-size:16px;font-weight:600;overflow-wrap:anywhere}
+.ligne p{color:var(--doux);font-size:14px;margin-top:3px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.total strong{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.toast{position:fixed;z-index:20;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);background:var(--texte);color:var(--encre);font-weight:600;font-size:15px;padding:12px 18px;border-radius:14px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header>
-<p>BIENVENUE CHEZ</p>
-<h1>CASA DEL DORA</h1>
-<p>NOTRE BOUTIQUE</p>
-</header>
-<main>
-<h2>Notre catalogue</h2>
-<div class="products" id="products"></div>
-<section class="cart">
-<h2>🛒 Mon panier</h2>
-<div id="items">Ton panier est vide.</div>
-<hr>
-<div class="cartline">
-<strong>Total</strong>
-<span id="total">0,00 €</span>
+<div class="page">
+  <header class="haut">
+    <svg viewBox="0 0 30 36" aria-hidden="true"><path d="M0 36V15a15 15 0 0 1 30 0v21z" fill="#ff8a1f"/><path d="M8 36V16a7 7 0 0 1 14 0v20z" fill="#15100c"/><circle cx="18.5" cy="25" r="1.5" fill="#ff8a1f"/></svg>
+    <strong id="nom"></strong>
+  </header>
+  <div class="vue" id="vue-boutique">
+  <section class="accueil"><h1 id="titre"></h1><p id="message"></p><i></i><i></i><i></i></section>
+  <div class="outils">
+    <input class="recherche" id="recherche" type="search" placeholder="Rechercher un article" aria-label="Rechercher un article" autocomplete="off">
+    <nav class="cats" id="cats" aria-label="Catégories"></nav>
+  </div>
+  <main class="grille" id="grille"></main>
+  <p class="rien" id="rien" hidden>Aucun article trouvé. Essaie un autre mot ou une autre catégorie.</p>
+  </div>
+  <main class="vue" id="vue-panier" hidden>
+    <h2>Mon panier</h2>
+    <div id="lignes"></div>
+    <button class="principal" id="retour" hidden>Voir la boutique</button>
+    <div class="recap" id="recap"><div class="total"><span>Total</span><strong id="total"></strong></div><button class="principal" id="commander">Valider ma commande</button></div>
+  </main>
+  <main class="vue infos" id="vue-infos" hidden><h2>Infos</h2><div id="infos"></div></main>
 </div>
-<button id="order" onclick="checkout()">Valider ma commande</button>
-</section>
-</main>
-<footer>CASA DEL DORA · Merci pour votre visite</footer>
+<nav class="onglets" id="onglets" aria-label="Navigation"><div>
+  <button data-vue="boutique" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V11a8 8 0 0 1 16 0v10zM9 21v-8a3 3 0 0 1 6 0v8"/></svg>Boutique</button>
+  <button data-vue="panier"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4zM8.500 8V6.500a3.500 3.500 0 0 1 7 0V8"/></svg>Panier<b id="nb" hidden></b></button>
+  <button data-vue="infos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.1"/></svg>Infos</button>
+</div></nav>
+
+<dialog id="fiche" aria-labelledby="ficheNom">
+  <div class="tete"><h2 id="ficheNom"></h2><button class="rond" data-fermer aria-label="Fermer">✕</button></div>
+  <div class="corps" id="ficheCorps"></div>
+  <div class="pied achat">
+    <div class="qte" id="ficheQte"><button data-q="-1" aria-label="Diminuer la quantité">−</button><span id="qte" aria-live="polite">1</span><button data-q="1" aria-label="Augmenter la quantité">+</button></div>
+    <button class="principal" id="ajouter"></button>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="produits.js"></script>
 <script>
-const tg=window.Telegram.WebApp;
-tg.ready();
-tg.expand();
+const $=id=>document.getElementById(id);
+const tg=window.Telegram?.WebApp;
+const dansTelegram=!!tg&&tg.platform!=="unknown";
+const produits=BOUTIQUE.produits;
+const euro=n=>n.toLocaleString("fr-FR",{style:"currency",currency:"EUR"});
+const net=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const simple=s=>String(s??"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const vibre=()=>{if(dansTelegram&&tg.isVersionAtLeast("6.1"))tg.HapticFeedback.impactOccurred("light")};
 
-const products=[
- {id:1,name:"Article 1",price:10,image:""},
- {id:2,name:"Article 2",price:15,image:""},
- {id:3,name:"Article 3",price:20,image:""},
- {id:4,name:"Article 4",price:25,image:""}
-];
-let cart={};
+if(dansTelegram){
+  tg.ready();tg.expand();
+  if(tg.isVersionAtLeast("6.1")){
+    tg.setHeaderColor(tg.isVersionAtLeast("6.9")?"#15100c":"bg_color");
+    tg.setBackgroundColor("#15100c");
+    tg.BackButton.onClick(()=>$("fiche").open?$("fiche").close():allerA("boutique"));
+  }
+}
 
-function render(){
- document.getElementById("products").innerHTML=products.map(p=>`
- <div class="product">
- <img src="${p.image || 'https://placehold.co/400x300/333333/ff9b16?text=CasaDelDora'}" alt="Produit">
- <div class="info">
- <h3>${p.name}</h3>
- <div class="price">${p.price.toFixed(2)} €</div>
- <button class="add" onclick="add(${p.id})">Ajouter au panier</button>
- </div></div>`).join("");
- updateCart();
+/* Panier : clé "idProduit|numéroFormat" -> quantité */
+let panier={};
+try{panier=JSON.parse(localStorage.getItem("panier"))||{}}catch{}
+let categorie="",choisi=null,quantite=1;
+
+function lignesPanier(){
+  return Object.entries(panier).flatMap(([cle,q])=>{
+    const [id,f]=cle.split("|"),p=produits.find(x=>String(x.id)===id),format=p?.formats[f];
+    return format&&p.disponible!==false&&q>0?[{cle,p,format,q,somme:format.prix*q}]:[];
+  });
 }
-function add(id){
- cart[id]=(cart[id]||0)+1;
- updateCart();
+function visuel(p){
+  const fin=p.disponible===false;
+  return `<span class="visuel"><span class="vide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m4 18 5-4 3 2 4-4 5 4"/></svg>Photo à venir</span>${p.photo?`<img src="${net(p.photo)}" alt="" loading="lazy" onerror="this.remove()">`:""}${fin?'<span class="badge fin">Épuisé</span>':p.badge?`<span class="badge">${net(p.badge)}</span>`:""}</span>`;
 }
-function updateCart(){
- let entries=Object.entries(cart);
- let total=0;
- document.getElementById("items").innerHTML=entries.length?entries.map(([id,q])=>{
- let p=products.find(x=>x.id==id);
- total+=p.price*q;
- return `<div class="cartline"><span>${p.name} × ${q}</span><span>${(p.price*q).toFixed(2)} €</span></div>`;
- }).join(""):"Ton panier est vide.";
- document.getElementById("total").textContent=total.toFixed(2)+" €";
+function afficherCatalogue(){
+  const mot=simple($("recherche").value.trim());
+  const liste=produits.filter(p=>(!categorie||p.categorie===categorie)&&simple(p.nom+" "+p.description).includes(mot));
+  $("grille").innerHTML=liste.map(p=>{
+    const min=Math.min(...p.formats.map(f=>f.prix));
+    return `<button class="produit ${p.disponible===false?"epuise":""}" data-id="${net(p.id)}">${visuel(p)}<h3>${net(p.nom)}</h3><span class="prix">${p.formats.length>1?"Dès ":""}${euro(min)}</span></button>`;
+  }).join("");
+  $("rien").hidden=liste.length>0;
 }
-function checkout(){
- let entries=Object.entries(cart);
- if(!entries.length){alert("Ton panier est vide.");return;}
- let order=entries.map(([id,q])=>{
- let p=products.find(x=>x.id==id);
- return {product:p.name,quantity:q,price:p.price};
- });
- if(tg.initData){
- tg.sendData(JSON.stringify({type:"order",items:order}));
- }else{
- alert("Commande de démonstration prête. Connecte la boutique à ton bot Telegram pour recevoir les commandes.");
- }
+function afficherCats(){
+  $("cats").innerHTML=["",...BOUTIQUE.categories].map(c=>`<button data-cat="${net(c)}" aria-pressed="${c===categorie}">${net(c||"Tout")}</button>`).join("");
 }
-render();
+function majPanier(){
+  const l=lignesPanier(),n=l.reduce((s,x)=>s+x.q,0),t=l.reduce((s,x)=>s+x.somme,0);
+  panier=Object.fromEntries(l.map(x=>[x.cle,x.q]));
+  try{localStorage.setItem("panier",JSON.stringify(panier))}catch{}
+  $("nb").hidden=!n;$("nb").textContent=n;
+  $("total").textContent=euro(t);
+  $("recap").hidden=!n;$("retour").hidden=!!n;
+  $("lignes").innerHTML=l.map(x=>`<div class="ligne"><div><h3>${net(x.p.nom)}</h3><p>${net(x.format.nom)} · ${euro(x.somme)}</p></div><div class="qte"><button data-cle="${net(x.cle)}" data-q="-1" aria-label="${x.q>1?"Diminuer":"Supprimer"} ${net(x.p.nom)}">${x.q>1?"−":"✕"}</button><span>${x.q}</span><button data-cle="${net(x.cle)}" data-q="1" aria-label="Augmenter ${net(x.p.nom)}">+</button></div></div>`).join("")||'<p class="rien">Ton panier est vide pour le moment.</p>';
+}
+let vue="boutique";
+const positions={};
+function majRetour(){
+  if(!dansTelegram||!tg.isVersionAtLeast("6.1"))return;
+  $("fiche").open||vue!=="boutique"?tg.BackButton.show():tg.BackButton.hide();
+}
+function allerA(v){
+  positions[vue]=scrollY;vue=v;
+  for(const x of document.querySelectorAll(".vue"))x.hidden=x.id!=="vue-"+v;
+  for(const b of document.querySelectorAll("[data-vue]"))b.dataset.vue===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current");
+  scrollTo(0,positions[v]||0);majRetour();
+}
+function ouvrirFiche(p){
+  choisi=p;quantite=1;
+  $("ficheNom").textContent=p.nom;
+  $("ficheCorps").innerHTML=visuel(p)+`<p class="desc">${net(p.description)}</p><fieldset><legend>Format</legend><div class="formats">${p.formats.map((f,i)=>`<label><input type="radio" name="format" value="${i}" ${i?"":"checked"}>${net(f.nom)}<b>${euro(f.prix)}</b></label>`).join("")}</div></fieldset>`;
+  majFiche();$("fiche").showModal();majRetour();$("ficheCorps").scrollTop=0;
+}
+const formatChoisi=()=>document.querySelector("[name=format]:checked").value;
+function majFiche(){
+  const fin=choisi.disponible===false;
+  $("qte").textContent=quantite;
+  $("ficheQte").hidden=fin;
+  $("ajouter").disabled=fin;
+  $("ajouter").textContent=fin?"Épuisé":"Ajouter · "+euro(choisi.formats[formatChoisi()].prix*quantite);
+}
+let minuterie;
+function dire(texte){
+  const t=$("toast");
+  (document.querySelector("dialog[open]")||document.body).append(t);
+  t.textContent=texte;t.hidden=false;
+  clearTimeout(minuterie);minuterie=setTimeout(()=>t.hidden=true,3000);
+}
+function commander(){
+  const l=lignesPanier();if(!l.length)return;
+  const total=l.reduce((s,x)=>s+x.somme,0);
+  /* sendData ne marche que depuis un bouton du clavier du bot ;
+     dans ce mode Telegram laisse initData vide. */
+  if(dansTelegram&&!tg.initData){
+    try{
+      tg.sendData(JSON.stringify({type:"order",items:l.map(x=>({product:x.p.nom,format:x.format.nom,quantity:x.q,price:x.format.prix})),total:Math.round(total*100)/100}));
+      panier={};majPanier();
+    }catch{dire("La commande n'est pas partie. Réessaie.")}
+    return;
+  }
+  if(BOUTIQUE.contactTelegram){
+    const texte="Bonjour, je voudrais commander :\n"+l.map(x=>`- ${x.q} x ${x.p.nom} (${x.format.nom}) : ${euro(x.somme)}`).join("\n")+`\nTotal : ${euro(total)}`;
+    const lien=`https://t.me/${encodeURIComponent(BOUTIQUE.contactTelegram)}?text=${encodeURIComponent(texte)}`;
+    dansTelegram?tg.openTelegramLink(lien):window.open(lien,"_blank");
+    return;
+  }
+  dire("Démo : les commandes ne sont pas encore reliées.");
+}
+
+$("recherche").oninput=afficherCatalogue;
+$("cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;categorie=b.dataset.cat;for(const x of $("cats").children)x.setAttribute("aria-pressed",x===b);afficherCatalogue()};
+$("grille").onclick=e=>{const b=e.target.closest("button");if(b)ouvrirFiche(produits.find(p=>String(p.id)===b.dataset.id))};
+$("ficheCorps").onchange=majFiche;
+$("ficheQte").onclick=e=>{const b=e.target.closest("button");if(b){quantite=Math.max(1,Math.min(99,quantite+ +b.dataset.q));majFiche()}};
+$("ajouter").onclick=()=>{const c=choisi.id+"|"+formatChoisi();panier[c]=Math.min(99,(panier[c]||0)+quantite);majPanier();$("fiche").close();vibre();dire("Ajouté au panier")};
+$("lignes").onclick=e=>{const b=e.target.closest("button");if(b){panier[b.dataset.cle]=Math.min(99,panier[b.dataset.cle]+ +b.dataset.q);majPanier();vibre()}};
+$("onglets").onclick=e=>{const b=e.target.closest("button");if(b&&b.dataset.vue!==vue)allerA(b.dataset.vue)};
+$("retour").onclick=()=>allerA("boutique");
+$("commander").onclick=commander;
+$("fiche").onclick=e=>{if(e.target===$("fiche")||e.target.closest("[data-fermer]"))$("fiche").close()};
+$("fiche").onclose=majRetour;
+$("nom").textContent=document.title=BOUTIQUE.nom;
+$("titre").textContent=BOUTIQUE.titre;
+$("message").textContent=BOUTIQUE.message;
+$("infos").innerHTML=BOUTIQUE.infos.map(i=>`<section><h3>${net(i.titre)}</h3><p>${net(i.texte)}</p></section>`).join("");
+afficherCats();afficherCatalogue();majPanier();
 </script>
 </body>
 </html>
-
