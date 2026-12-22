@@ -29,7 +29,7 @@ const BOUTIQUE = {
   offre: { debut: "2026-12-25", jours: 7 },
   piecesParNiveau: 400,
   recompenses: [
-    { niveau: 10, remise: 10, minimum: 80 }
+    { niveau: 10, remise: 10, minimum: 50 }
   ],
 
   categories: ["Boosters", "Coffrets", "Cartes à l'unité", "Accessoires"],
