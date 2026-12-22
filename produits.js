@@ -1,76 +1,77 @@
 /* ============================================================
    CASA DEL DORA : LE SEUL FICHIER À REMPLIR
-   Textes, catégories, produits, prix et photos sont ici.
+   Catégories, articles, prix, photos et liens sont ici.
+   Les articles ci-dessous sont des EXEMPLES à remplacer.
 
-   - Prix : un nombre avec un POINT, sans le signe € (12.50)
-   - Photos : à déposer dans le dossier "photos", puis écrire
-     photo: "photos/mon-image.jpg". Vide = visuel provisoire.
-     Format conseillé : portrait, 800 x 1000 pixels.
-   - Chaque produit a un "id" unique.
-   - "categorie" doit être écrite comme dans la liste "categories".
-   - "formats" : une ligne par taille ou quantité vendue.
-   - "badge" : petit texte sur la photo ("Nouveau"), ou vide.
-   - "disponible: false" affiche le produit comme épuisé.
+   - prix : un nombre avec un POINT, sans le signe € (6.50)
+   - photo : dépose l'image dans le dossier "photos", puis écris
+     "photos/mon-image.jpg". Vide = dos de carte provisoire.
+     La photo est affichée en entier, sans être coupée.
+   - id : un numéro différent pour chaque article.
+   - categorie : écrite exactement comme dans "categories".
+   - formats : une ligne par choix (à l'unité, lot, display...).
+   - details : ce que tu veux (Extension, Langue, État, Rareté...).
+     Mets {} s'il n'y a rien à préciser.
+   - badge : petit texte sur la photo, ou "" pour rien.
+   - disponible : true, ou false pour afficher "Épuisé".
    ============================================================ */
 const BOUTIQUE = {
-  nom: "Casa del Dora",
-  titre: "Bienvenue à la maison",
-  message: "Choisis tes articles, on s'occupe du reste.",
-
-  // Ton pseudo Telegram SANS le @. Sert à recevoir la commande par
-  // message quand la boutique n'est pas ouverte depuis le clavier du bot.
+  // Ton pseudo Telegram SANS le @. Sert à recevoir la commande par message
+  // quand la boutique n'est pas ouverte depuis un bouton du clavier du bot.
   contactTelegram: "",
 
-  // Les blocs de l'onglet "Infos" (ajoute ou retire des lignes)
-  infos: [
-    { titre: "Horaires", texte: "Tes horaires iront ici." },
-    { titre: "Livraison et retrait", texte: "Tes conditions iront ici." },
-    { titre: "Paiement", texte: "Les moyens de paiement acceptés iront ici." },
-    { titre: "Contact", texte: "Comment te joindre ira ici." }
-  ],
-
-  categories: ["Catégorie 1", "Catégorie 2", "Catégorie 3"],
+  categories: ["Boosters", "Coffrets", "Cartes à l'unité", "Accessoires"],
 
   produits: [
     {
-      id: 1, nom: "Article 1", categorie: "Catégorie 1",
-      description: "La description de l'article ira ici, en deux ou trois phrases.",
+      id: 1, nom: "Booster Pokémon", categorie: "Boosters",
+      description: "Un booster scellé de 10 cartes. Exemple à remplacer.",
       photo: "", badge: "Nouveau", disponible: true,
-      formats: [
-        { nom: "Petit", prix: 10 },
-        { nom: "Moyen", prix: 18 },
-        { nom: "Grand", prix: 25 }
-      ]
+      formats: [{ nom: "À l'unité", prix: 6 }, { nom: "Lot de 3", prix: 17 }, { nom: "Lot de 6", prix: 33 }],
+      details: { "Extension": "À préciser", "Langue": "Français", "État": "Neuf, scellé" }
     },
     {
-      id: 2, nom: "Article 2", categorie: "Catégorie 1",
-      description: "La description de l'article ira ici.",
+      id: 2, nom: "Coffret Dresseur d'élite", categorie: "Coffrets",
+      description: "Boosters, protège-cartes, dés et boîte de rangement. Exemple à remplacer.",
       photo: "", badge: "", disponible: true,
-      formats: [{ nom: "Unité", prix: 15 }]
+      formats: [{ nom: "À l'unité", prix: 55 }],
+      details: { "Extension": "À préciser", "Langue": "Français", "État": "Neuf, scellé" }
     },
     {
-      id: 3, nom: "Article 3", categorie: "Catégorie 2",
-      description: "La description de l'article ira ici.",
+      id: 3, nom: "Carte holographique", categorie: "Cartes à l'unité",
+      description: "Carte vérifiée et envoyée sous protection. Exemple à remplacer.",
+      photo: "", badge: "Rare", disponible: true,
+      formats: [{ nom: "Très bon état", prix: 12 }, { nom: "Proche du neuf", prix: 18 }],
+      details: { "Extension": "À préciser", "Numéro": "000/000", "Langue": "Français", "Rareté": "Holo rare" }
+    },
+    {
+      id: 4, nom: "Protège-cartes", categorie: "Accessoires",
+      description: "Paquet de 65 protège-cartes au format standard. Exemple à remplacer.",
       photo: "", badge: "", disponible: true,
-      formats: [{ nom: "Unité", prix: 20 }, { nom: "Lot de 3", prix: 50 }]
+      formats: [{ nom: "Paquet de 65", prix: 8.5 }],
+      details: { "Format": "Standard, 63 x 88 mm" }
     },
     {
-      id: 4, nom: "Article 4", categorie: "Catégorie 2",
-      description: "La description de l'article ira ici.",
-      photo: "", badge: "Populaire", disponible: true,
-      formats: [{ nom: "Unité", prix: 25 }]
-    },
-    {
-      id: 5, nom: "Article 5", categorie: "Catégorie 3",
-      description: "La description de l'article ira ici.",
+      id: 5, nom: "Classeur 9 cases", categorie: "Accessoires",
+      description: "Pour ranger 360 cartes à plat. Exemple à remplacer.",
       photo: "", badge: "", disponible: true,
-      formats: [{ nom: "Unité", prix: 12.5 }]
+      formats: [{ nom: "À l'unité", prix: 22 }],
+      details: { "Capacité": "360 cartes" }
     },
     {
-      id: 6, nom: "Article 6", categorie: "Catégorie 3",
-      description: "La description de l'article ira ici.",
+      id: 6, nom: "Mini-tin", categorie: "Coffrets",
+      description: "Une petite boîte en métal avec 2 boosters. Exemple à remplacer.",
       photo: "", badge: "", disponible: false,
-      formats: [{ nom: "Unité", prix: 30 }]
+      formats: [{ nom: "À l'unité", prix: 12 }],
+      details: { "Langue": "Français", "État": "Neuf, scellé" }
     }
+  ],
+
+  // Tes liens, qui commencent par https:// (vide = « Bientôt »)
+  reseaux: [
+    { nom: "Telegram", url: "" },
+    { nom: "Instagram", url: "" },
+    { nom: "TikTok", url: "" },
+    { nom: "Snapchat", url: "" }
   ]
 };
