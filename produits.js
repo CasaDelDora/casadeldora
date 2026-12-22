@@ -20,6 +20,15 @@ const BOUTIQUE = {
   // quand la boutique n'est pas ouverte depuis un bouton du clavier du bot.
   contactTelegram: "",
 
+  // LE JEU : pièces à ramasser pour monter d'un niveau, et remises gagnées.
+  // "minimum" = montant d'achat à partir duquel la remise s'applique.
+  // Une seule remise par commande. Mets recompenses: [] pour tout couper.
+  piecesParNiveau: 300,
+  recompenses: [
+    { niveau: 5, remise: 5, minimum: 50 },
+    { niveau: 10, remise: 10, minimum: 80 }
+  ],
+
   categories: ["Boosters", "Coffrets", "Cartes à l'unité", "Accessoires"],
 
   produits: [
