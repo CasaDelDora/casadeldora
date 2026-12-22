@@ -20,12 +20,15 @@ const BOUTIQUE = {
   // quand la boutique n'est pas ouverte depuis un bouton du clavier du bot.
   contactTelegram: "",
 
-  // LE JEU : pièces à ramasser pour monter d'un niveau, et remises gagnées.
-  // "minimum" = montant d'achat à partir duquel la remise s'applique.
+  // LE JEU : l'offre de lancement.
+  // debut : premier jour de l'offre, au format "2026-12-31". Elle s'arrête
+  //   toute seule après "jours" jours. Vide = offre active sans date de fin.
+  // piecesParNiveau : plus le nombre est grand, plus c'est long.
+  // minimum : montant d'achat à partir duquel la remise s'applique.
   // Une seule remise par commande. Mets recompenses: [] pour tout couper.
-  piecesParNiveau: 300,
+  offre: { debut: "", jours: 7 },
+  piecesParNiveau: 400,
   recompenses: [
-    { niveau: 5, remise: 5, minimum: 50 },
     { niveau: 10, remise: 10, minimum: 80 }
   ],
 

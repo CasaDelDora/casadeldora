@@ -17,7 +17,7 @@ function creeJeu(options){
   const px=(x,z)=>cx+x*voie*ech(z),py=(y,z)=>hor+(base-hor)*ech(z)-y*voie*ech(z);
 
   function neuf(){
-    t=0;v=10;dist=0;pieces=0;objets=[];prochain=22;decor=[];prochainDecor=0;secousse=0;
+    t=0;v=12.5;dist=0;pieces=0;objets=[];prochain=22;decor=[];prochainDecor=0;secousse=0;
     j={voie:0,x:0,y:0,vy:0,glisse:0,attente:0};
     for(let z=2;z<60;z+=5)ajouteDecor(z);
   }
@@ -25,14 +25,14 @@ function creeJeu(options){
 
   /* Une rangée laisse toujours au moins une voie franchissable */
   function rangee(z){
-    const voies=[-1,0,1].sort(()=>Math.random()-.5),libre=voies[0],dur=Math.min(1,t/50);
+    const voies=[-1,0,1].sort(()=>Math.random()-.5),libre=voies[0],dur=Math.min(1,t/30);
     const doux=Math.random()<.25+.4*dur?(Math.random()<.5?"haie":"portique"):"";
     if(doux)objets.push({type:doux,x:libre,z,l:.25});
     let n=0;
     for(const x of voies.slice(1))if(Math.random()<.5+.35*dur){n++;objets.push({type:Math.random()<.62?"bloc":Math.random()<.5?"haie":"portique",x,z,l:.25})}
     for(const o of objets)if(o.type==="bloc"&&o.z===z)o.l=2.4;
     if(!n&&!doux)objets.push({type:"bloc",x:voies[1],z,l:2.4});
-    if(Math.random()<.75)for(let i=-2;i<=2;i++)objets.push({type:"piece",x:libre,z:z+i*1.15,y:doux==="haie"?.45+1.05*(1-(i/2)**2*.8):.35});
+    if(Math.random()<.5)for(let i=-1;i<=2;i++)objets.push({type:"piece",x:libre,z:z+i*1.15,y:doux==="haie"?.45+1.05*(1-(i/2)**2*.8):.35});
   }
 
   function va(d){
@@ -43,13 +43,13 @@ function creeJeu(options){
   }
 
   function avance(dt){
-    t+=dt;v=Math.min(23,10+t*.17);const pas=v*dt;dist+=pas;
+    t+=dt;v=Math.min(28,12.5+t*.24);const pas=v*dt;dist+=pas;
     j.x+=(j.voie-j.x)*Math.min(1,dt*15);
     if(j.y>0){j.vy-=23*dt;j.y+=j.vy*dt;if(j.y<=0){j.y=0;if(j.attente){j.glisse=.62;j.attente=0}}}
     j.glisse=Math.max(0,j.glisse-dt);
     for(const o of objets)o.z-=pas;for(const o of decor)o.z-=pas;
     prochain-=pas;prochainDecor-=pas;
-    if(prochain<=0){rangee(58);prochain+=Math.max(10,v*(1.05-Math.min(.25,t/300)))}
+    if(prochain<=0){rangee(58);prochain+=Math.max(10,v*(.95-Math.min(.23,t/260)))}
     if(prochainDecor<=0){ajouteDecor(62);prochainDecor+=5}
     for(const o of objets){
       if(Math.abs(o.x-j.x)>.58)continue;

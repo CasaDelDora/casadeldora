@@ -388,17 +388,22 @@ function gagne(n){
 
 /* ---------- Cadeaux : une seule remise par commande, chacune sert une fois ---------- */
 const utilises=essaie(()=>JSON.parse(localStorage.getItem("cdd-cadeaux")))||[];
-const gagnes=()=>recompenses.filter(x=>x.niveau<=niveau()&&!utilises.includes(x.niveau));
-const prochainCadeau=()=>recompenses.find(x=>x.niveau>niveau());
+/* Période de l'offre : avant, pendant ou après */
+const [an,mois,jour]=(BOUTIQUE.offre?.debut||"").split("-").map(Number),dates=an&&mois&&jour?[new Date(an,mois-1,jour),new Date(an,mois-1,jour+BOUTIQUE.offre.jours)]:null;
+const active=()=>!dates||Date.now()>=dates[0]&&Date.now()<dates[1];
+const gagnes=()=>!active()?[]:recompenses.filter(x=>x.niveau<=niveau()&&!utilises.includes(x.niveau));
+const prochainCadeau=()=>!active()?undefined:recompenses.find(x=>x.niveau>niveau());
 const meilleure=total=>gagnes().filter(x=>total>=x.minimum).sort((a,b)=>b.remise-a.remise)[0];
 function majCadeaux(){
+  $("titreCadeaux").hidden=$("cadeaux").hidden=!active()||!recompenses.length;
   $("cadeaux").innerHTML=recompenses.map(x=>{
     const u=utilises.includes(x.niveau),g=x.niveau<=niveau();
     return `<div class="verre ${u?"pris":""}"><b>−${x.remise} €</b><strong>${u?"Déjà utilisé":g?"Débloqué, à toi de l'utiliser":`Au niveau ${x.niveau}`}</strong><span>Dès ${x.minimum} € d'achat</span></div>`}).join("");
 }
 {
   const m=Math.max(0,...recompenses.map(x=>x.remise));
-  $("astuce").textContent=m?`Joue et gagne jusqu'à −${m} €`:"Touche le logo pour jouer";
+  const j=dates?Math.ceil((dates[1]-Date.now())/864e5):0,reste=!dates?"":j>1?`, plus que ${j} jours`:", dernier jour";
+  $("astuce").textContent=!m||dates&&Date.now()>=dates[1]?"Touche le logo pour jouer":active()?`Joue et gagne −${m} €${reste}`:`−${m} € à gagner dès le ${dates[0].toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}`;
 }
 
 /* ---------- Bandes ---------- */
@@ -468,7 +473,7 @@ const jeu=creeJeu({
   ferme(){essaie(()=>tg?.enableVerticalSwipes?.());$("app").inert=$("nav").inert=false;$("logo").focus({preventScroll:true});retour()},
   fin(n){
     const av=niveau();gagne(n);maj();
-    const neuf=recompenses.filter(x=>x.niveau>av&&x.niveau<=niveau()).pop(),p=prochainCadeau();
+    const neuf=!active()?undefined:recompenses.filter(x=>x.niveau>av&&x.niveau<=niveau()).pop(),p=prochainCadeau();
     if(neuf)return `Bravo, niveau ${niveau()} ! Tu as débloqué −${neuf.remise} € dès ${neuf.minimum} € d'achat.`;
     return `Tu es niveau ${niveau()}.`+(p?` Encore ${(p.niveau-1)*PAR_NIVEAU-bourse} pièces pour gagner −${p.remise} €.`:"");
   }
