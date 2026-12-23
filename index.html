@@ -92,9 +92,10 @@ body[data-vue=accueil] #accueil,body[data-vue=boutique] #boutique,body[data-vue=
 @keyframes scintille{0%,55%,100%{transform:scale(0)}72%{transform:scale(1) rotate(45deg)}}
 
 /* bandes qui défilent */
-#bandes{position:relative;left:50%;width:100vw;margin-left:-50vw;height:84px;margin-top:4px;overflow-x:clip;pointer-events:none}
+#bandes{position:relative;left:50%;width:100vw;margin-left:-50vw;height:100px;margin-top:4px;overflow-x:clip;pointer-events:none}
 .bande{position:absolute;left:-4%;width:108%;height:38px;overflow:hidden;display:flex;align-items:center}
-.b1{top:22px;transform:rotate(-1.6deg);background:var(--metal);color:var(--encre)}
+.b1{top:12px;transform:rotate(-1.6deg);background:var(--metal);color:var(--encre)}
+.b2{top:58px;transform:rotate(1.6deg);background:var(--prune);color:var(--encre)}
 .piste{display:flex;flex:none;will-change:transform}
 .lot{display:flex;flex:none;align-items:center;gap:17px;padding-right:17px;font:400 18px/1 var(--titre);white-space:nowrap}
 .lot svg{flex:none;height:18px;width:auto}
@@ -286,7 +287,7 @@ a.lien:active{transform:scale(.97)}
         <span id="eclat"></span>
         <i class="etoile" style="left:15%;top:35%"></i><i class="etoile" style="left:85%;top:36%;animation-delay:1.1s"></i><i class="etoile" style="left:50%;top:8%;animation-delay:2s"></i>
       </span></span></button>
-      <div id="bandes" aria-hidden="true"><div class="bande b1"><div class="piste"></div></div></div>
+      <div id="bandes" aria-hidden="true"><div class="bande b1"><div class="piste"></div></div><div class="bande b2"><div class="piste"></div></div></div>
       <button id="entrer" class="or" data-va="boutique">Entrer dans la boutique <svg class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
       <button id="astuce" class="verre">Touche le logo pour jouer</button>
       <button id="defi" class="verre" hidden><strong id="defiTitre"></strong><span id="defiTexte"></span>
@@ -438,7 +439,7 @@ setInterval(majDefi,1000);
 
 /* ---------- Bandes ---------- */
 const couronne='<svg viewBox="0 0 120 92"><use href="#couronne"/></svg>';
-const lot=BOUTIQUE.categories.map(c=>`<span>CasaDelDora</span>${couronne}<span>${esc(c)}</span>${couronne}`).join("");
+const lot=`<span>CasaDelDora</span>${couronne}<span>BIENVENUE SUR NOTRE APPLICATION</span>${couronne}`;
 const pistes=tous(".piste").map((el,i)=>{el.innerHTML=`<div class="lot">${lot}</div>`.repeat(4);return {el,sens:i?-1:1,x:0,w:0}});
 const cb=$("braises"),b2=cb.getContext("2d"),cp=$("pieces"),p2=cp.getContext("2d");
 let W=0,H=0;
