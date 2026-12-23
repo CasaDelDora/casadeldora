@@ -6,7 +6,7 @@
    - prix : un nombre avec un POINT, sans le signe € (6.50)
    - photo : dépose l'image dans le dossier "photos", puis écris
      "photos/mon-image.jpg". Vide = dos de carte provisoire.
-     La photo est affichée en entier, sans être coupée.
+     Choisis une photo carrée : les bords sont coupés sinon.
    - id : un numéro différent pour chaque article.
    - categorie : écrite exactement comme dans "categories".
    - formats : une ligne par choix (à l'unité, lot, display...).
@@ -76,7 +76,12 @@ const BOUTIQUE = {
     }
   ],
 
-  // Tes liens, qui commencent par https:// (vide = « Bientôt »)
+  // LES AVIS : seulement de vrais messages de clients, recopiés tels quels.
+  // Exemple : { texte: "Le message du client", nom: "Prénom" }
+  // Sans avis, la partie « Vos avis » reste cachée sur l'accueil.
+  avis: [],
+
+  // Tes liens, qui commencent par https:// (vide = le réseau est caché)
   reseaux: [
     { nom: "Telegram", url: "" },
     { nom: "Instagram", url: "" },
