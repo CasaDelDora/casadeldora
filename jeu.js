@@ -188,7 +188,7 @@ function creeJeu(options){
     if(aimant>0){c.strokeStyle="#fff27a";c.lineWidth=4;c.globalAlpha=aimant<2?.35+.35*Math.sin(t*18):.75;c.beginPath();c.ellipse(px(j.x,0),py(j.y+.5,0),voie*(.55+.04*Math.sin(t*9)),voie*.68,0,0,7);c.stroke();c.globalAlpha=1}
     if(etat==="joue"&&!calme&&v>17){c.strokeStyle="#ffffff";c.lineWidth=2;c.globalAlpha=Math.min(.45,(v-17)/20);for(let i=0;i<14;i++){const a=i*2.4+.3,d=((dist*.09+i*.37)%1),r0=W*(.35+d*.8);c.beginPath();c.moveTo(cx+Math.cos(a)*r0,hor+Math.sin(a)*r0);c.lineTo(cx+Math.cos(a)*(r0+30+60*d),hor+Math.sin(a)*(r0+30+60*d));c.stroke()}c.globalAlpha=1}
     for(const o of eclats){c.fillStyle=o.k;c.beginPath();c.arc(o.x,o.y,Math.max(0,o.r*Math.min(1,o.vie*1.6)),0,7);c.fill()}
-    if(bulle){const k=Math.min(1,bulle.vie*3);c.globalAlpha=k;c.save();c.translate(cx,H*.4);c.rotate(-.06);c.font=`400 ${Math.min(46,W*.11)}px "Lilita One","Arial Black",sans-serif`;c.textAlign="center";c.lineJoin="round";c.lineWidth=12;c.strokeStyle="#26041a";c.strokeText(bulle.texte,0,0);c.fillStyle="#ffe14a";c.fillText(bulle.texte,0,0);c.restore();c.globalAlpha=1}
+    if(bulle){const k=Math.min(1,bulle.vie*3);c.globalAlpha=k;c.save();c.translate(cx,H*.4);c.rotate(-.06);c.font=`400 ${Math.min(46,W*.11)}px "Knewave","Arial Black",sans-serif`;c.textAlign="center";c.lineJoin="round";c.lineWidth=12;c.strokeStyle="#26041a";c.strokeText(bulle.texte,0,0);c.fillStyle="#ffe14a";c.fillText(bulle.texte,0,0);c.restore();c.globalAlpha=1}
     c.restore();
   }
 
