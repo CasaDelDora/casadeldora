@@ -66,7 +66,7 @@ const BOUTIQUE = {
     {
       id: 5, nom: "Milkshake Frozen", categorie: "Frozen",
       description: "Milkshake Frozen CBD.",
-      photo: "photos/frozen-milkshake.jpg", badge: "Frozen", disponible: true,
+      photo: "photos/frozen-milkshake-2.jpg", badge: "Frozen", disponible: true,
       formats: [{ nom: "2 g", prix: 20 }, { nom: "5 g", prix: 50 }, { nom: "10 g", prix: 90 }],
       details: { "Catégorie": "Frozen", "Produit": "CBD" }
     }
