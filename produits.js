@@ -79,7 +79,10 @@ const BOUTIQUE = {
   // LES AVIS : seulement de vrais messages de clients, recopiés tels quels.
   // Exemple : { texte: "Le message du client", nom: "Prénom" }
   // Sans avis, la partie « Vos avis » reste cachée sur l'accueil.
-  avis: [],
+  avis: [
+    { texte: "Super qualité, livraison rapide", nom: "" },
+    { texte: "5 ans que je commande et j'ai jamais été déçu", nom: "" }
+  ],
 
   // Tes liens, qui commencent par https:// (vide = le réseau est caché)
   reseaux: [

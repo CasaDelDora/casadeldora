@@ -131,8 +131,12 @@ body[data-vue=accueil] #accueil,body[data-vue=boutique] #boutique,body[data-vue=
 #atouts .ico{width:32px;height:32px;color:var(--accent)}
 #avis{width:min(100%,400px);margin:26px auto 0}
 #avis h2{font-size:25px;text-align:center}#avis>p{margin:4px 0 12px;text-align:center;font-size:14px;color:var(--doux)}
-#avisListe{display:grid;gap:10px}
-#avisListe figure{margin:0;padding:14px 16px}#avisListe blockquote{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+#avisListe{position:relative;left:50%;width:100vw;margin-left:-50vw;overflow:hidden}
+#avisPiste{display:flex;width:max-content;animation:avisDefile var(--duree) linear infinite}
+#avisPiste>div{display:flex;flex:none;gap:10px;padding-right:10px}
+#avisListe:active #avisPiste{animation-play-state:paused}
+@keyframes avisDefile{to{transform:translateX(-50%)}}
+#avisListe figure{flex:none;width:260px;margin:0;padding:14px 16px}#avisListe blockquote{margin:0;white-space:pre-line;overflow-wrap:anywhere}
 #avisListe figcaption{margin-top:8px;font-size:14px;font-weight:700;color:var(--accent)}
 
 /* catalogue */
@@ -260,6 +264,7 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 @media(max-height:690px){#logo{width:min(84%,470px);margin-top:8px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+  #avisListe{overflow-x:auto}#avisPiste>[aria-hidden]{display:none}
   #rideau,.etoile,#eclat,#entrer::after{display:none}
 }
 </style>
@@ -383,7 +388,7 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 <div id="niveauSup" role="status"></div>
 <canvas id="pieces" aria-hidden="true"></canvas>
 
-<script src="produits.js?v=20261223-9"></script>
+<script src="produits.js?v=20261223-10"></script>
 <script src="jeu.js"></script>
 <script>
 {
@@ -491,7 +496,7 @@ setInterval(majDefi,1000);
 
 /* ---------- Bandes ---------- */
 const couronne='<svg viewBox="0 0 120 92"><use href="#couronne"/></svg>';
-const lot=`<span>CasaDelDora</span>${couronne}<span>BIENVENUE SUR NOTRE APPLICATION</span>${couronne}`;
+const lot=["CasaDelDora","QUALITÉ PREMIUM","LIVRAISON RAPIDE","COMMANDE FACILE SUR SIGNAL",...(recompenses.length&&(!dates||Date.now()<dates[1])?[`−${recompenses[recompenses.length-1].remise} € À GAGNER AVEC NOTRE JEU`]:[])].map(t=>`<span>${t}</span>${couronne}`).join("");
 const pistes=tous(".piste").map((el,i)=>{el.innerHTML=`<div class="lot">${lot}</div>`.repeat(4);return {el,sens:i?-1:1,x:0,w:0}});
 const cb=$("braises"),b2=cb.getContext("2d"),cp=$("pieces"),p2=cp.getContext("2d");
 let W=0,H=0;
@@ -585,7 +590,12 @@ if($("ecrire"))$("ecrire").onclick=ouvreSignal;
 /* ---------- Avis : uniquement les vrais messages recopiés dans produits.js ---------- */
 const avis=(BOUTIQUE.avis||[]).filter(a=>a.texte);
 $("avis").hidden=!avis.length;
-$("avisListe").innerHTML=avis.map(a=>`<figure class="verre"><blockquote>${esc(a.texte)}</blockquote>${a.nom?`<figcaption>${esc(a.nom)}</figcaption>`:""}</figure>`).join("");
+if(avis.length){
+  /* Le même groupe deux fois à la suite, pour une boucle sans trou */
+  const fiches=avis.map(a=>`<figure class="verre"><blockquote>« ${esc(a.texte)} »</blockquote>${a.nom?`<figcaption>${esc(a.nom)}</figcaption>`:""}</figure>`).join(""),fois=Math.ceil(6/avis.length);
+  const suite=n=>`<div aria-hidden="true">${fiches}</div>`.repeat(n);
+  $("avisListe").innerHTML=`<div id="avisPiste" style="--duree:${avis.length*fois*6}s"><div>${fiches}</div>${suite(fois*2-1)}</div>`;
+}
 
 /* ---------- Boutique ---------- */
 const teintes=[["#ffc2d9","#ff8dba"],["#ffe88a","#ffcc2b"],["#ffd2a8","#ffa75e"],["#e9c9f2","#cf9be0"]];
