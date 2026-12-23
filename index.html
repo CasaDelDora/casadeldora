@@ -432,7 +432,7 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 <div id="niveauSup" role="status"></div>
 <canvas id="pieces" aria-hidden="true"></canvas>
 
-<script src="produits.js?v=20261223-14"></script>
+<script src="produits.js?v=20261223-15"></script>
 <script src="jeu.js?v=5"></script>
 <script>
 {
@@ -452,9 +452,11 @@ const $=id=>document.getElementById(id),tous=s=>[...document.querySelectorAll(s)
 const calme=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const euro=n=>n.toFixed(2).replace(".",",")+" €";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+/* Aucun prix renseigné (0) : l'article se demande sur Signal, il ne va pas au panier */
+const surDemande=p=>!p.formats.some(f=>f.prix>0);
 /* Panier : clé "idArticle|numéroFormat" -> quantité, gardé d'une visite à l'autre */
 const cart=essaie(()=>JSON.parse(localStorage.getItem("cdd-panier")))||{};
-const trouve=cle=>{const [id,f]=cle.split("|"),p=products.find(x=>String(x.id)===id);return p&&p.disponible!==false&&p.formats[f]?{p,f:p.formats[f]}:null};
+const trouve=cle=>{const [id,f]=cle.split("|"),p=products.find(x=>String(x.id)===id);return p&&p.disponible!==false&&p.formats[f]?.prix>0?{p,f:p.formats[f]}:null};
 const lignes=()=>Object.keys(cart).map(cle=>({cle,q:cart[cle],...trouve(cle)}));
 for(const c in cart)if(!trouve(c)||!(cart[c]>0))delete cart[c];
 /* ---------- Sons façon console, générés sans fichier ---------- */
@@ -660,13 +662,13 @@ const teintes=[["#ffc2d9","#ff8dba"],["#ffe88a","#ffcc2b"],["#ffd2a8","#ffa75e"]
 const pas=(id,q)=>`<div class="pas"><button data-moins="${id}" aria-label="Retirer un">−</button><b>${q}</b><button data-plus="${id}" aria-label="Ajouter un">+</button></div>`;
 const visuel=p=>`${p.photo?`<img src="${esc(p.photo)}" alt="" loading="lazy">`:'<svg viewBox="0 0 100 140" aria-hidden="true"><use href="#dos"/></svg>'}${p.disponible===false?'<span class="badge">Épuisé</span>':p.badge?`<span class="badge">${esc(p.badge)}</span>`:""}`;
 const couleurs=p=>{const [a,b]=teintes[Math.max(0,BOUTIQUE.categories.indexOf(p.categorie))%4];return `--c1:${a};--c2:${b}`};
-const prixCarte=p=>{const m=Math.min(...p.formats.map(f=>f.prix));return m>0?`<div class="prix">${p.formats.length>1?"Dès ":""}${euro(m)}</div>`:'<div class="prix bientot">Bientôt disponible</div>'};
+const prixCarte=p=>{const m=Math.min(...p.formats.map(f=>f.prix));return m>0?`<div class="prix">${p.formats.length>1?"Dès ":""}${euro(m)}</div>`:`<div class="prix bientot">${p.disponible===false?"Bientôt disponible":"Prix sur demande"}</div>`};
 $("products").innerHTML=products.map((p,i)=>`<article class="carte ${p.disponible===false?"epuise":""}" data-id="${esc(p.id)}" style="--i:${Math.min(i,8)};${couleurs(p)}"><div class="dedans">
     <button class="visuel" data-voir="${esc(p.id)}" aria-label="Voir ${esc(p.nom)}">${visuel(p)}</button>
     <div class="infos"><h3>${esc(p.nom)}</h3>${prixCarte(p)}<div class="action"></div></div>
   </div></article>`).join("");
 
-const choix=products.filter(p=>p.photo&&p.disponible!==false).slice(0,6);
+const choix=products.filter(p=>p.photo&&p.disponible!==false&&!surDemande(p)).slice(0,6);
 $("selection").hidden=!choix.length;
 $("glisse").innerHTML=choix.map(p=>`<button data-voir="${esc(p.id)}"><img src="${esc(p.photo)}" alt=""><span>${esc(p.nom)}<b>${p.formats.length>1?"Dès ":""}${euro(Math.min(...p.formats.map(f=>f.prix)))}</b></span></button>`).join("");
 
@@ -694,12 +696,13 @@ function voir(p){
   $("artCorps").innerHTML=`<div class="visuel" style="${couleurs(p)}">${visuel(p)}</div><p>${esc(p.description)}</p>
     <dl>${Object.entries(p.details||{}).map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
     <fieldset><legend>Choisis ton format</legend>${p.formats.map((f,i)=>`<label><input type="radio" name="format" value="${i}" ${i?"":"checked"}>${esc(f.nom)}${f.prix>0?`<b>${euro(f.prix)}</b>`:""}</label>`).join("")}</fieldset>`;
-  $("artPied").innerHTML=p.disponible===false?'<button class="or" disabled>Épuisé</button>':'<div class="pas"><button data-nb="-1" aria-label="Diminuer la quantité">−</button><b aria-live="polite">1</b><button data-nb="1" aria-label="Augmenter la quantité">+</button></div><button class="or" id="artAjout"></button>';
+  $("artPied").innerHTML=p.disponible===false?'<button class="or" disabled>Épuisé</button>':surDemande(p)?'<button class="or" data-demande>Demander le prix sur Signal</button>':'<div class="pas"><button data-nb="-1" aria-label="Diminuer la quantité">−</button><b aria-live="polite">1</b><button data-nb="1" aria-label="Augmenter la quantité">+</button></div><button class="or" id="artAjout"></button>';
   prixFiche();$("article").showModal();$("artCorps").scrollTop=0;retour();
 }
 $("artCorps").onchange=prixFiche;
 $("artPied").onclick=e=>{
   const b=e.target.closest("button");if(!b)return;
+  if("demande" in b.dataset){ouvreSignal();return}
   if(b.dataset.nb){nb=Math.max(1,Math.min(99,nb+ +b.dataset.nb));$("artPied").querySelector("b").textContent=nb;prixFiche();return}
   const cle=choisi.id+"|"+format();cart[cle]=Math.min(99,(cart[cle]||0)+nb);
   $("article").close();joue("ajout");vibre("medium");maj();relance($("pastille"));
@@ -718,7 +721,7 @@ function maj(){
   majCadeaux();
   essaie(()=>localStorage.setItem("cdd-panier",JSON.stringify(cart)));
   products.forEach((p,i)=>{
-    const z=$("products").children[i].querySelector(".action"),fin=p.disponible===false,un=p.formats.length===1&&!fin,q=un?cart[p.id+"|0"]||0:0;
+    const z=$("products").children[i].querySelector(".action"),fin=p.disponible===false||surDemande(p),un=p.formats.length===1&&!fin,q=un?cart[p.id+"|0"]||0:0;
     if(z.dataset.q!==String(q)){z.dataset.q=q;z.innerHTML=q?pas(esc(p.id)+"|0",q):un?`<button class="or" data-plus="${esc(p.id)}|0" aria-label="Ajouter ${esc(p.nom)} au panier">Ajouter</button>`:`<button class="or" data-voir="${esc(p.id)}" aria-label="${fin?"Voir":"Choisir"} ${esc(p.nom)}">${fin?"Voir la fiche":"Choisir"}</button>`}
   });
   $("items").innerHTML=l.map(x=>`<div class="ligne">${x.p.photo?`<img class="vignette" src="${esc(x.p.photo)}" alt="">`:'<span class="vignette"></span>'}<strong>${esc(x.p.nom)}<small>${esc(x.f.nom)} · ${euro(x.f.prix*x.q)}</small></strong>${pas(esc(x.cle),x.q)}</div>`).join("")||'<p class="vide">Ton panier est vide.</p>';

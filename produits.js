@@ -4,6 +4,7 @@
    Les articles ci-dessous sont des EXEMPLES à remplacer.
 
    - prix : un nombre avec un POINT, sans le signe € (6.50)
+     Prix à 0 = « Prix sur demande », avec un bouton vers ton Signal.
    - photo : dépose l'image dans le dossier "photos", puis écris
      "photos/mon-image.jpg". Vide = dos de carte provisoire.
      Choisis une photo carrée : les bords sont coupés sinon.
@@ -62,9 +63,9 @@ const BOUTIQUE = {
     },
     {
       id: 4, nom: "White Kush", categorie: "Weed",
-      description: "White Kush CBD. Prix à confirmer.",
-      photo: "photos/white-kush-2.jpg", badge: "CBD", disponible: false,
-      formats: [{ nom: "Prix à confirmer", prix: 0 }],
+      description: "White Kush CBD.",
+      photo: "photos/white-kush-2.jpg", badge: "CBD", disponible: true,
+      formats: [{ nom: "2 g", prix: 20 }, { nom: "5 g", prix: 50 }, { nom: "10 g", prix: 90 }],
       details: { "Catégorie": "Weed", "Produit": "CBD" }
     },
     {
