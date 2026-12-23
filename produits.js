@@ -32,9 +32,9 @@ const BOUTIQUE = {
   // minimum : montant d'achat à partir duquel la remise s'applique.
   // Une seule remise par commande. Mets recompenses: [] pour tout couper.
   offre: { debut: "2026-12-25", jours: 7 },
-  piecesParNiveau: 400,
+  piecesParNiveau: 250,
   recompenses: [
-    { niveau: 10, remise: 10, minimum: 50 }
+    { niveau: 5, remise: 10, minimum: 50 }
   ],
 
   categories: ["Static", "Mousseux", "Weed", "Frozen", "Promotion"],
@@ -58,7 +58,7 @@ const BOUTIQUE = {
       id: 3, nom: "Omerta", categorie: "Mousseux",
       description: "Omerta Premium Mousse California CBD.",
       photo: "photos/omerta-2.jpg", badge: "Premium Mousse", disponible: true,
-      formats: [{ nom: "4 g", prix: 20 }, { nom: "10 g", prix: 50 }, { nom: "20 g", prix: 80 }],
+      formats: [{ nom: "50 g", prix: 150 }, { nom: "100 g", prix: 280 }],
       details: { "Catégorie": "Mousseux", "Produit": "CBD" }
     },
     {
