@@ -268,7 +268,22 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 #livForm,#livEnvoi{display:grid;gap:12px;padding:0 18px calc(18px + var(--bas))}#livForm[hidden],#livEnvoi[hidden]{display:none}
 #livForm label{display:grid;gap:4px;font-weight:600}
 #livraison textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--fil);border-radius:16px;background:var(--fonce);color:inherit;font:600 16px/1.4 "Chakra Petch",sans-serif;resize:none}
-#livraison p{margin:0}#livDeja{display:grid;gap:8px}#livEtat{font-size:18px;font-weight:700}#livraison details{border-top:1px solid var(--fil);padding-top:4px}#livraison summary{min-height:44px;line-height:44px;font-weight:600;cursor:pointer}#livraison details[open]>*+*{margin-top:8px}
+#livraison p{margin:0}#livDeja{display:grid;gap:8px}#livAvant,#livRetour{display:grid;gap:12px}
+/* démonstration : on touche la zone de message, on colle, on envoie (boucle de 5 s) */
+#demo{position:relative;height:158px;overflow:hidden;border-radius:20px;border:2px solid var(--fil);background:var(--fonce);font-weight:700;font-size:14px}
+#demo>*{position:absolute}
+#demo .champ{left:12px;right:62px;bottom:12px;height:40px;padding:0 15px;border-radius:20px;background:#fff;color:#7a2f55;line-height:40px;overflow:hidden;white-space:nowrap}
+#demo .champ i{position:absolute;inset:0 15px;font-style:normal;background:#fff;color:#3d0a27;animation:dTexte 5s infinite}
+#demo .fleche{right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;background:var(--metal);color:var(--encre);display:grid;place-items:center;animation:dFleche 5s infinite}
+#demo .coller{left:34px;bottom:62px;padding:7px 17px;border-radius:12px;background:#fff;color:#b00058;font-size:16px;animation:dColler 5s infinite}
+#demo .coller::after{content:"";position:absolute;left:22px;bottom:-6px;width:14px;height:14px;background:inherit;transform:rotate(45deg)}
+#demo .parti{right:14px;top:14px;padding:9px 14px;border-radius:16px 16px 4px 16px;background:var(--accent);color:var(--encre);animation:dParti 5s infinite}
+#demo .doigt{width:34px;height:34px;margin:-17px;border-radius:50%;border:3px solid #ff2f97;background:#ff2f9740;animation:dDoigt 5s infinite}
+@keyframes dDoigt{0%{left:85px;top:95%;opacity:0}10%,24%{left:85px;top:126px;opacity:1}17%{left:85px;top:126px;transform:scale(.7)}34%,44%{left:74px;top:78px;transform:none}39%{left:74px;top:78px;transform:scale(.7)}56%,66%{left:calc(100% - 32px);top:126px;opacity:1;transform:none}61%{left:calc(100% - 32px);top:126px;transform:scale(.7)}74%,100%{left:calc(100% - 32px);top:126px;opacity:0}}
+@keyframes dColler{0%,20%{opacity:0;transform:scale(.6)}25%,40%{opacity:1;transform:none}44%,100%{opacity:0;transform:scale(.6)}}
+@keyframes dTexte{0%,41%{opacity:0}43%,62%{opacity:1}64%,100%{opacity:0}}
+@keyframes dFleche{0%,58%,66%,100%{transform:none}61%{transform:scale(.82)}}
+@keyframes dParti{0%,62%{opacity:0;transform:translateY(60px)}69%,94%{opacity:1;transform:none}100%{opacity:0}}#livEtat{font-size:18px;font-weight:700}#livraison details{border-top:1px solid var(--fil);padding-top:4px}#livraison summary{min-height:44px;line-height:44px;font-weight:600;cursor:pointer}#livraison details[open]>*+*{margin-top:8px}
 #livraison .or{width:100%;min-height:54px;font-size:18px}#livraison .lien{display:block;width:100%;text-align:center;min-height:44px;border:1px solid var(--accent);border-radius:16px;background:none;color:var(--accent);font:700 16px "Chakra Petch",sans-serif}
 
 #message{position:fixed;inset:0;margin:auto;width:min(340px,calc(100% - 32px));height:fit-content;padding:26px 22px;border:3px solid var(--fil);border-radius:28px;background:var(--panneau);color:var(--texte);text-align:center}
@@ -282,6 +297,7 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 @media(max-height:690px){#logo{width:min(84%,470px);margin-top:8px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
+  #demo .doigt,#demo .parti{display:none}
   #avisListe{overflow-x:auto}#avisPiste>[aria-hidden]{display:none}
   #rideau,.etoile,#eclat,#entrer::after{display:none}
 }
@@ -391,11 +407,19 @@ a.lien:active,button.lien:active{transform:scale(.97)}
   </form>
   <div id="livEnvoi" hidden>
     <p id="livEtat" role="status"></p>
-    <p>Dans Signal, reste appuyé dans la zone de message, choisis « Coller », puis envoie.</p>
-    <button id="livOuvrir" type="button" class="or">Ouvrir Signal</button>
+    <div id="livAvant">
+    <p>Dans Signal : touche la zone de message, choisis <b>Coller</b>, puis envoie.</p>
+    <div id="demo" aria-hidden="true"><span class="parti">Ma commande ✓</span><span class="coller">Coller</span><span class="champ">Message<i>Bonjour, je voudrais commander…</i></span><span class="fleche"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20V5m-6 6 6-6 6 6"/></svg></span><span class="doigt"></span></div>
+    <button id="livOuvrir" type="button" class="or">Ouvrir Signal et coller</button>
     <div id="livDeja" hidden><p>Tu nous as déjà écrit sur Signal ? Partage directement ta commande dans notre conversation, sans coller.</p><button id="livPartager" type="button" class="lien">Partager ma commande</button></div>
     <details id="livVoir"><summary>Voir mon message</summary><textarea id="livTexte" rows="8" readonly aria-label="Message à envoyer"></textarea><button id="livCopier" type="button" class="lien">Copier à nouveau</button></details>
-    <button id="livFini" type="button" class="lien">C'est envoyé, vider mon panier</button>
+    </div>
+    <div id="livRetour" hidden>
+      <p>Ta commande est encore copiée. Si elle n'est pas partie, rouvre Signal, choisis <b>Coller</b> dans la zone de message, puis envoie.</p>
+      <button id="livFini" type="button" class="or">Oui, c'est envoyé</button>
+      <button id="livRouvrir" type="button" class="lien">Non, rouvrir Signal</button>
+      <button id="livRevoir" type="button" class="lien">Revoir comment faire</button>
+    </div>
   </div>
 </dialog>
 <dialog id="message" aria-labelledby="msgTitre"><svg viewBox="0 0 120 92" aria-hidden="true"><use href="#couronne"/></svg><h2 id="msgTitre"></h2><p id="msgTexte"></p><button class="or" id="msgOk">Continuer</button></dialog>
@@ -407,7 +431,7 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 <div id="niveauSup" role="status"></div>
 <canvas id="pieces" aria-hidden="true"></canvas>
 
-<script src="produits.js?v=20261223-13"></script>
+<script src="produits.js?v=20261223-14"></script>
 <script src="jeu.js?v=4"></script>
 <script>
 {
@@ -740,17 +764,26 @@ $("livForm").onsubmit=e=>{
   const brut=l.reduce((s,x)=>s+x.f.prix*x.q,0),don=meilleure(brut),remise=don?Math.min(don.remise,brut):0;
   cadeauSignal=don?don.niveau:null;
   $("livTexte").value=ecrisCommande(l,don,remise,brut-remise)+`\n\nAdresse : ${d.adresse}`+(d.note?`\n\nMessage : ${d.note}`:"");
-  $("livForm").hidden=true;$("livEnvoi").hidden=false;$("livVoir").open=false;$("livTitre").textContent="Envoie ta commande";$("livraison").scrollTop=0;
+  $("livForm").hidden=true;$("livEnvoi").hidden=false;$("livVoir").open=false;etape(false);
   copie();vibre("ok");
 };
 $("livCopier").onclick=copie;
 /* Le menu Partager du téléphone peut transmettre le texte à Signal. Absent de certains navigateurs : le bloc reste alors caché. */
 $("livDeja").hidden=!navigator.share;
 $("livPartager").onclick=async()=>{
-  try{await navigator.share({text:$("livTexte").value})}
+  try{await navigator.share({text:$("livTexte").value});etape(true)}
   catch(e){if(e.name!=="AbortError")$("livEtat").textContent="Le partage ne marche pas ici. Utilise « Ouvrir Signal »."}
 };
-$("livOuvrir").onclick=ouvreSignal;
+/* Pendant que le client est dans Signal, la fenêtre passe à la question « As-tu envoyé ? » pour son retour */
+function etape(retourSignal){
+  $("livAvant").hidden=retourSignal;$("livRetour").hidden=!retourSignal;$("livEtat").hidden=retourSignal;
+  $("livTitre").textContent=retourSignal?"As-tu bien envoyé ta commande ?":"Envoie ta commande";$("livraison").scrollTop=0;
+}
+$("livOuvrir").onclick=$("livRouvrir").onclick=()=>{
+  essaie(()=>navigator.clipboard.writeText($("livTexte").value).catch(()=>{}));
+  ouvreSignal();etape(true);
+};
+$("livRevoir").onclick=()=>etape(false);
 $("livFini").onclick=()=>{
   if(cadeauSignal!==null){utilises.push(cadeauSignal);essaie(()=>localStorage.setItem("cdd-cadeaux",JSON.stringify(utilises)))}
   for(const c in cart)delete cart[c];
