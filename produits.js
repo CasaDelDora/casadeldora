@@ -36,46 +36,39 @@ const BOUTIQUE = {
 
   produits: [
     {
-      id: 1, nom: "Booster Pokémon", categorie: "Boosters",
-      description: "Un booster scellé de 10 cartes. Exemple à remplacer.",
-      photo: "", badge: "Nouveau", disponible: true,
-      formats: [{ nom: "À l'unité", prix: 6 }, { nom: "Lot de 3", prix: 17 }, { nom: "Lot de 6", prix: 33 }],
-      details: { "Extension": "À préciser", "Langue": "Français", "État": "Neuf, scellé" }
+      id: 1, nom: "Static Tropicana", categorie: "Static",
+      description: "Static Tropicana CBD.",
+      photo: "photos/static-tropicana.jpg", badge: "Static", disponible: true,
+      formats: [{ nom: "1,5 g", prix: 20 }, { nom: "4 g", prix: 50 }, { nom: "10 g", prix: 120 }],
+      details: { "Catégorie": "Static", "Produit": "CBD" }
     },
     {
-      id: 2, nom: "Coffret Dresseur d'élite", categorie: "Coffrets",
-      description: "Boosters, protège-cartes, dés et boîte de rangement. Exemple à remplacer.",
-      photo: "", badge: "", disponible: true,
-      formats: [{ nom: "À l'unité", prix: 55 }],
-      details: { "Extension": "À préciser", "Langue": "Français", "État": "Neuf, scellé" }
+      id: 2, nom: "Pistachio", categorie: "Mousseux",
+      description: "Mousseux Pistachio CBD.",
+      photo: "photos/pistachio.jpg", badge: "Mousseux", disponible: true,
+      formats: [{ nom: "4 g", prix: 20 }, { nom: "10 g", prix: 50 }, { nom: "20 g", prix: 80 }],
+      details: { "Catégorie": "Mousseux", "Produit": "CBD" }
     },
     {
-      id: 3, nom: "Carte holographique", categorie: "Cartes à l'unité",
-      description: "Carte vérifiée et envoyée sous protection. Exemple à remplacer.",
-      photo: "", badge: "Rare", disponible: true,
-      formats: [{ nom: "Très bon état", prix: 12 }, { nom: "Proche du neuf", prix: 18 }],
-      details: { "Extension": "À préciser", "Numéro": "000/000", "Langue": "Français", "Rareté": "Holo rare" }
+      id: 3, nom: "Omerta", categorie: "Mousseux",
+      description: "Omerta Premium Mousse California CBD.",
+      photo: "photos/omerta.jpg", badge: "Premium Mousse", disponible: true,
+      formats: [{ nom: "4 g", prix: 20 }, { nom: "10 g", prix: 50 }, { nom: "20 g", prix: 80 }],
+      details: { "Catégorie": "Mousseux", "Produit": "CBD" }
     },
     {
-      id: 4, nom: "Protège-cartes", categorie: "Accessoires",
-      description: "Paquet de 65 protège-cartes au format standard. Exemple à remplacer.",
-      photo: "", badge: "", disponible: true,
-      formats: [{ nom: "Paquet de 65", prix: 8.5 }],
-      details: { "Format": "Standard, 63 x 88 mm" }
+      id: 4, nom: "White Kush", categorie: "Weed",
+      description: "White Kush CBD. Prix à confirmer.",
+      photo: "photos/white-kush.jpg", badge: "CBD", disponible: false,
+      formats: [{ nom: "Prix à confirmer", prix: 0 }],
+      details: { "Catégorie": "Weed", "Produit": "CBD" }
     },
     {
-      id: 5, nom: "Classeur 9 cases", categorie: "Accessoires",
-      description: "Pour ranger 360 cartes à plat. Exemple à remplacer.",
-      photo: "", badge: "", disponible: true,
-      formats: [{ nom: "À l'unité", prix: 22 }],
-      details: { "Capacité": "360 cartes" }
-    },
-    {
-      id: 6, nom: "Mini-tin", categorie: "Coffrets",
-      description: "Une petite boîte en métal avec 2 boosters. Exemple à remplacer.",
-      photo: "", badge: "", disponible: false,
-      formats: [{ nom: "À l'unité", prix: 12 }],
-      details: { "Langue": "Français", "État": "Neuf, scellé" }
+      id: 5, nom: "Milkshake Frozen", categorie: "Frozen",
+      description: "Milkshake Frozen CBD.",
+      photo: "photos/frozen-milkshake.jpg", badge: "Frozen", disponible: true,
+      formats: [{ nom: "2 g", prix: 20 }, { nom: "5 g", prix: 50 }, { nom: "10 g", prix: 90 }],
+      details: { "Catégorie": "Frozen", "Produit": "CBD" }
     }
   ],
 
