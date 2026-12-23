@@ -2,9 +2,14 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CasaDelDora</title>
 <meta name="description" content="La boutique CasaDelDora : catalogue, commande par Signal et jeu pour gagner des remises.">
+<meta name="theme-color" content="#c4005f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CasaDelDora"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preload" as="image" href="logo.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Chakra+Petch:wght@500;600;700&display=swap">
@@ -12,12 +17,12 @@
 <style>
 /* ---------- Couleurs de la marque : tout se règle ici ---------- */
 :root{
-  color-scheme:light;
-  /* Jaune et rose : le jaune pour les fonds, le rose pour ce qui se touche */
-  --fond:#ffd43b;--panneau:#fffaf0;--creux:#ffe1ed;--fil:#f5a9c8;
-  --texte:#3d0a27;--doux:#7a2f55;--encre:#fff;
-  --accent:#c4125f;--prune:#3d0a27;
-  --metal:linear-gradient(#e8297f,#cf1467);
+  color-scheme:dark;
+  /* Le studio des photos : rose vif et fumée. Prune pour les panneaux, or de la couronne pour ce qui se touche */
+  --fond:#c4005f;--panneau:#350722;--creux:#54103a;--fil:#8a2360;
+  --texte:#fff;--doux:#ffc9e0;--encre:#3d0a27;
+  --accent:#ffd24a;--prune:#26041a;
+  --metal:linear-gradient(#ffe482,#ffb41f);--ombre:#a85c00;
   --titre:"Lilita One","Arial Black",Impact,sans-serif;
   --bas:max(12px,env(safe-area-inset-bottom,0px));
 }
@@ -33,7 +38,7 @@ h2{font:400 32px/1.05 var(--titre);color:var(--texte)}
 .cache{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ico{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .joue{overflow:hidden}
-.verre{background:var(--panneau);border:1px solid var(--fil);border-radius:22px}
+.verre{background:linear-gradient(#4a0d31,var(--panneau));border:1px solid var(--fil);border-radius:22px}
 
 /* ---------- Rideau d'or à l'ouverture ---------- */
 #rideau{position:fixed;inset:0;z-index:90;pointer-events:none;background:var(--fond);animation:fonte .5s .7s ease-out forwards}
@@ -42,17 +47,16 @@ h2{font:400 32px/1.05 var(--titre);color:var(--texte)}
 @keyframes pouls{from{transform:scale(.3) rotate(-14deg);opacity:0}}
 
 /* ---------- Décor : lueur claire derrière le logo ---------- */
-#decor{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(90% 50% at 50% 34%,#fff2b0,var(--fond) 80%)}
-#rayons{position:absolute;left:50%;top:34%;width:1300px;height:1300px;margin:-650px;border-radius:50%;
-  background:repeating-conic-gradient(#ffffff70 0 7deg,#fff0 9deg 18deg,#fff0 20deg);
-  -webkit-mask:radial-gradient(#000 8%,transparent 58%);mask:radial-gradient(#000 8%,transparent 58%);animation:tourne 90s linear infinite}
-@keyframes tourne{to{transform:rotate(1turn)}}
-#voileDecor{position:absolute;inset:0;background:var(--fond);opacity:0;transition:opacity .5s}
-body:not([data-vue=accueil]) #voileDecor{opacity:.88}
+#decor{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(95% 46% at 50% 30%,#ff3d9f,#f0067c 45%,#c4005f00 100%),linear-gradient(#c4005f,#b00058 45%,#5c0536)}
+#fumee{position:absolute;left:50%;top:0;width:max(100%,430px);height:min(76%,640px);transform:translateX(-50%);opacity:.55}
+#fumee g{animation:derive 16s ease-in-out infinite alternate}#fumee g+g{animation-duration:21s;animation-direction:alternate-reverse}
+@keyframes derive{from{transform:translate(-9px,12px)}to{transform:translate(12px,-14px)}}
+#voileDecor{position:absolute;inset:0;background:linear-gradient(#a80055,#6e0641 45%,#3d0626);opacity:0;transition:opacity .5s}
+body:not([data-vue=accueil]) #voileDecor{opacity:.94}
 #braises{position:absolute;inset:0;width:100%;height:100%}
 
 /* ---------- Tête : marque, son, joueur ---------- */
-#app{max-width:620px;margin:auto;padding:14px 14px calc(118px + var(--bas))}
+#app{max-width:620px;margin:auto;padding:max(14px,env(safe-area-inset-top,0px)) 14px calc(118px + var(--bas))}
 #tete{display:flex;align-items:center;gap:12px;padding:2px 2px 2px 4px}
 body[data-vue=accueil] #tete img{display:none}
 #tete img{width:62px;height:auto}
@@ -95,13 +99,13 @@ body[data-vue=accueil] #accueil,body[data-vue=boutique] #boutique,body[data-vue=
 #bandes{position:relative;left:50%;width:100vw;margin-left:-50vw;height:100px;margin-top:4px;overflow-x:clip;pointer-events:none}
 .bande{position:absolute;left:-4%;width:108%;height:38px;overflow:hidden;display:flex;align-items:center}
 .b1{top:12px;transform:rotate(-1.6deg);background:var(--metal);color:var(--encre)}
-.b2{top:58px;transform:rotate(1.6deg);background:var(--prune);color:var(--encre)}
+.b2{top:58px;transform:rotate(1.6deg);background:var(--prune);color:#fff}
 .piste{display:flex;flex:none;will-change:transform}
 .lot{display:flex;flex:none;align-items:center;gap:17px;padding-right:17px;font:400 18px/1 var(--titre);white-space:nowrap}
 .lot svg{flex:none;height:18px;width:auto}
 
 /* boutons */
-.or{position:relative;overflow:hidden;min-height:44px;padding:0 16px;border-radius:16px;border:0;background:var(--metal);color:var(--encre);font-weight:700;font-size:16px;box-shadow:0 3px 0 #8a0a44;transition:transform .1s,box-shadow .1s}
+.or{position:relative;overflow:hidden;min-height:44px;padding:0 16px;border-radius:16px;border:0;background:var(--metal);color:var(--encre);font-weight:700;font-size:16px;box-shadow:0 3px 0 var(--ombre);transition:transform .1s,box-shadow .1s}
 .or:active{transform:translateY(3px);box-shadow:none}
 .or:disabled{filter:saturate(.3);opacity:.5;cursor:default}
 #entrer{display:flex;align-items:center;justify-content:center;gap:14px;width:min(100%,330px);min-height:58px;margin:14px auto 0;border-radius:22px;font-size:19px}
@@ -117,20 +121,30 @@ body[data-vue=accueil] #accueil,body[data-vue=boutique] #boutique,body[data-vue=
 #defiTitre{font:400 21px/1.15 var(--titre)}
 #defiTexte{margin-top:5px;font-size:15px;line-height:1.35;color:var(--doux)}
 #chrono{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
-#chrono span{padding:7px 0 5px;border-radius:13px;background:var(--metal);color:#fff;font-size:13px;line-height:1.2}
-#chrono b{display:block;font:400 25px/1.05 var(--titre);font-variant-numeric:tabular-nums}
+#chrono span{padding:7px 0 5px;border-radius:13px;background:var(--prune);color:var(--doux);font-size:13px;line-height:1.2}
+#chrono b{display:block;color:var(--accent);font:400 25px/1.05 var(--titre);font-variant-numeric:tabular-nums}
 #defi #defiJauge{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;font-weight:600}
 #defi:active{transform:scale(.98)}
 
-#defi #defiJouer{width:fit-content;margin:13px auto 0;padding:10px 26px;border-radius:15px;background:var(--metal);color:#fff;font-weight:700;font-size:16px;box-shadow:0 3px 0 #8a0a44}
+#defi #defiJouer{width:fit-content;margin:13px auto 0;padding:10px 26px;border-radius:15px;background:var(--metal);color:var(--encre);font-weight:700;font-size:16px;box-shadow:0 3px 0 var(--ombre)}
 #defiQuand{margin:10px 0 -6px;font-size:14px;font-weight:700}#defiRegle{margin-top:10px;font-size:14px;font-weight:600}
+
+/* sélection qui glisse du doigt */
+#selection{margin-top:26px}#selection h2,#avis h2{font-size:25px}
+#selection h2{margin:0 4px 12px}
+#glisse{display:flex;gap:11px;margin:0 -14px;padding:0 14px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:14px;scrollbar-width:none}
+#glisse button{position:relative;flex:none;width:168px;height:212px;padding:0;border-radius:22px;border:1px solid var(--fil);overflow:hidden;scroll-snap-align:start;text-align:left;background:var(--panneau)}
+#glisse button:active{transform:scale(.97)}
+#glisse img{display:block;width:100%;height:100%;object-fit:cover}
+#glisse span{position:absolute;inset:auto 0 0;padding:44px 13px 12px;background:linear-gradient(#26041a00,#26041af2 62%);font-weight:700;font-size:16px;line-height:1.25}
+#glisse b{display:block;font:400 18px/1.2 var(--titre);color:var(--accent)}
 
 /* atouts et avis */
 #atouts{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,400px);margin:14px auto 0}
 #atouts div{display:grid;justify-items:center;gap:6px;padding:15px 8px;text-align:center;font-weight:700;line-height:1.2}
 #atouts .ico{width:32px;height:32px;color:var(--accent)}
 #avis{width:min(100%,400px);margin:26px auto 0}
-#avis h2{font-size:25px;text-align:center}#avis>p{margin:4px 0 12px;text-align:center;font-size:14px;color:var(--doux)}
+#avis h2{text-align:center}#avis>p{margin:4px 0 12px;text-align:center;font-size:14px;color:var(--doux)}
 #avisListe{position:relative;left:50%;width:100vw;margin-left:-50vw;overflow:hidden}
 #avisPiste{display:flex;width:max-content;animation:avisDefile var(--duree) linear infinite}
 #avisPiste>div{display:flex;flex:none;gap:10px;padding-right:10px}
@@ -147,7 +161,7 @@ body[data-vue=accueil] #accueil,body[data-vue=boutique] #boutique,body[data-vue=
 .visuel{position:relative;width:100%;padding:0;aspect-ratio:1/1.02;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,var(--c1),var(--c2))}
 .visuel::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(#ffffff66 0 9deg,#fff0 10deg 24deg)}
 .visuel svg{position:relative;height:82%;filter:drop-shadow(0 6px 0 #0005);transition:transform .4s cubic-bezier(.3,1.9,.5,1)}
-.visuel:has(img){background:#fff!important}.visuel:has(img)::before{display:none}.visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:none;border:0;border-radius:inherit}.visuel:has(img){padding:0}
+.visuel:has(img){background:#e0086f!important}.visuel:has(img)::before{display:none}.visuel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:none;border:0;border-radius:inherit}.visuel:has(img){padding:0}
 .visuel:focus-visible{outline-offset:-5px}
 .badge{position:absolute;left:9px;top:9px;padding:3px 10px;border-radius:10px;background:var(--prune);color:#fff;font-weight:700;font-size:13px}
 .epuise .visuel svg,.epuise .visuel img{opacity:.45}
@@ -156,11 +170,11 @@ body[data-vue=boutique] #joueur,body[data-vue=reseaux] #joueur{display:none}
 #recherche::placeholder{color:var(--doux);opacity:1}
 #cats{display:flex;gap:8px;overflow-x:auto;margin:0 -14px 8px;padding:4px 14px 8px;scrollbar-width:none}
 #cats::-webkit-scrollbar{display:none}
-#cats button{flex:none;min-height:44px;padding:0 16px;border-radius:16px;border:1px solid var(--accent);background:var(--metal);color:var(--encre);font-weight:700;box-shadow:0 3px 0 #8a0a44}
-#cats [aria-pressed=true]{background:var(--prune);color:var(--encre);border-color:var(--prune);box-shadow:0 3px 0 #210416}
+#cats button{flex:none;min-height:44px;padding:0 16px;border-radius:16px;border:1px solid var(--fil);background:var(--panneau);color:var(--texte);font-weight:700}
+#cats [aria-pressed=true]{background:var(--metal);color:var(--encre);border-color:transparent}
 #article{inset:auto 0 0;width:100%;max-width:620px;max-height:92%;margin:auto auto 0;padding:0;border:1px solid var(--fil);border-bottom:0;border-radius:30px 30px 0 0;background:var(--panneau);color:var(--texte);overflow:hidden}
 #article[open]{display:flex;flex-direction:column;animation:leve .35s cubic-bezier(.2,1.1,.3,1)}
-#article::backdrop{background:#3d0a27b8}
+#article::backdrop{background:#17020fcc}
 @keyframes leve{from{transform:translateY(100%)}}
 #article header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 18px 10px}
 #article h2{font-size:27px;overflow-wrap:anywhere}
@@ -170,7 +184,7 @@ body[data-vue=boutique] #joueur,body[data-vue=reseaux] #joueur{display:none}
 #article dt{color:var(--doux);font-weight:600}#article dd{margin:0;text-align:right;font-weight:600;overflow-wrap:anywhere}
 #article fieldset{border:0;margin:18px 0 0;padding:0;display:grid;gap:8px}
 #article legend{padding:0 0 8px;font-weight:700;font-size:18px}
-#article label{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 15px;border-radius:16px;border:1px solid var(--fil);background:#fff;font-weight:600;cursor:pointer}
+#article label{display:flex;align-items:center;gap:12px;min-height:50px;padding:8px 15px;border-radius:16px;border:1px solid var(--fil);background:var(--prune);font-weight:600;cursor:pointer}
 #article label:has(:checked){border-color:var(--accent);background:var(--creux)}
 #article input{width:19px;height:19px;margin:0;flex:none;accent-color:var(--accent)}
 #article label b{margin-left:auto;white-space:nowrap}
@@ -190,7 +204,7 @@ body[data-vue=boutique] #joueur,body[data-vue=reseaux] #joueur{display:none}
 .liens{display:grid;gap:10px}button.lien{width:100%;text-align:left}
 .lien{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 18px 10px 11px;color:inherit;text-decoration:none;font-weight:700;font-size:18px}
 .lien .rond{color:var(--accent)}.lien em{margin-left:auto;font:600 14px/1 "Chakra Petch",sans-serif}
-.lien .rond svg{width:22px;height:22px;fill:currentColor}
+.lien .rond svg:not(.ico){width:22px;height:22px;fill:currentColor}#installer{margin-top:14px}
 a.lien:active,button.lien:active{transform:scale(.97)}
 #fiche{display:grid;justify-items:center;gap:6px;padding:26px 20px;text-align:center}
 #fiche .avatar{width:96px;height:96px;font-size:46px}
@@ -211,7 +225,7 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 #cadeau b{white-space:nowrap;color:var(--accent)}
 
 /* ---------- Jeu ---------- */
-#jeu{position:fixed;inset:0;z-index:60;background:#ffe27a;touch-action:none;user-select:none;-webkit-user-select:none}
+#jeu{position:fixed;inset:0;z-index:60;background:#a3005a;touch-action:none;user-select:none;-webkit-user-select:none}
 #jeuToile{display:block;width:100%;height:100%;touch-action:none}
 #jeuHaut{position:absolute;inset:max(14px,env(safe-area-inset-top,0px)) 14px auto;display:flex;align-items:center;gap:10px;pointer-events:none}
 #jeuHaut span{padding:0 15px;height:44px;border-radius:15px;background:var(--panneau);font-weight:700;font-size:18px;line-height:44px}
@@ -221,17 +235,17 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 #jeuRetour{width:100%;min-height:48px;margin-top:6px;font-weight:600;color:var(--doux)}
 
 /* ---------- Navigation en bas ---------- */
-#nav{position:fixed;z-index:20;left:12px;right:12px;bottom:var(--bas);max-width:560px;margin:auto;display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;gap:5px;align-items:center;padding:7px;border-radius:26px;background:var(--panneau)}
+#nav{box-shadow:0 10px 34px #17020f99;position:fixed;z-index:20;left:12px;right:12px;bottom:var(--bas);max-width:560px;margin:auto;display:grid;grid-template-columns:1fr 1fr 72px 1fr 1fr;gap:5px;align-items:center;padding:7px;border-radius:26px}
 #nav button{position:relative;display:grid;justify-items:center;gap:3px;padding:8px 0 7px;border-radius:21px;border:1px solid transparent;font-size:13px;font-weight:600;line-height:1.2;color:var(--doux);transition:.2s}
 #nav button:active{transform:scale(.92)}
 #nav [aria-current]{color:var(--accent);background:var(--creux)}
-#nav #sac{place-content:center;width:70px;height:70px;margin:-34px auto 0;padding:0;border-radius:50%;background:var(--metal);color:var(--encre);border:0;box-shadow:0 0 0 6px var(--fond)}
+#nav #sac{place-content:center;width:70px;height:70px;margin:-34px auto 0;padding:0;border-radius:50%;background:var(--metal);color:var(--encre);border:0;box-shadow:0 0 0 6px var(--panneau),0 6px 22px #ffb41f66}
 #sac .ico{width:29px;height:29px}
-#pastille{position:absolute;top:-7px;right:-6px;min-width:27px;height:27px;padding:0 6px;border-radius:14px;background:var(--prune);color:#fff;border:2px solid var(--fond);font-size:14px;line-height:23px}
+#pastille{position:absolute;top:-7px;right:-6px;min-width:27px;height:27px;padding:0 6px;border-radius:14px;background:var(--prune);color:#fff;border:2px solid var(--accent);font-size:14px;line-height:23px}
 #pastille.hop{animation:rebond .45s}@keyframes rebond{40%{transform:scale(1.5) rotate(-12deg)}}
 
 /* ---------- Panier ---------- */
-#voile{position:fixed;inset:0;z-index:30;background:#3d0a27b8;opacity:0;visibility:hidden;transition:.3s}
+#voile{position:fixed;inset:0;z-index:30;background:#17020fcc;opacity:0;visibility:hidden;transition:.3s}
 #panier{position:fixed;z-index:31;inset:auto 0 0;max-width:620px;margin:auto;max-height:86%;display:flex;flex-direction:column;padding:20px 18px calc(8px + var(--bas));border-radius:30px 30px 0 0;background:var(--panneau);border:1px solid var(--fil);border-bottom:0;transform:translateY(105%);visibility:hidden;transition:transform .45s cubic-bezier(.2,1.1,.3,1),visibility .45s}
 .ouvert #voile{opacity:1;visibility:visible}.ouvert #panier{transform:none;visibility:visible}
 #panier header{display:flex;justify-content:space-between;align-items:center}
@@ -245,18 +259,18 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 #order{width:100%;min-height:56px;font-size:19px;border-radius:20px;margin-bottom:8px}
 
 #livraison{inset:auto 0 0;width:100%;max-width:620px;max-height:94%;margin:auto auto 0;padding:0;border:1px solid var(--fil);border-bottom:0;border-radius:30px 30px 0 0;background:var(--panneau);color:var(--texte);overflow-y:auto}
-#livraison[open]{animation:leve .35s cubic-bezier(.2,1.1,.3,1)}#livraison::backdrop{background:#3d0a27b8}
+#livraison[open]{animation:leve .35s cubic-bezier(.2,1.1,.3,1)}#livraison::backdrop{background:#17020fcc}
 #livraison header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 18px 10px}#livraison h2{font-size:27px}
 #livForm,#livEnvoi{display:grid;gap:12px;padding:0 18px calc(18px + var(--bas))}#livForm[hidden],#livEnvoi[hidden]{display:none}
 #livForm label{display:grid;gap:4px;font-weight:600}
-#livraison textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--fil);border-radius:16px;background:#fff;color:inherit;font:600 16px/1.4 "Chakra Petch",sans-serif;resize:none}
+#livraison textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--fil);border-radius:16px;background:var(--prune);color:inherit;font:600 16px/1.4 "Chakra Petch",sans-serif;resize:none}
 #livraison p{margin:0}#livDeja{display:grid;gap:8px}#livEtat{font-size:18px;font-weight:700}#livraison details{border-top:1px solid var(--fil);padding-top:4px}#livraison summary{min-height:44px;line-height:44px;font-weight:600;cursor:pointer}#livraison details[open]>*+*{margin-top:8px}
 #livraison .or{width:100%;min-height:54px;font-size:18px}#livraison .lien{display:block;width:100%;text-align:center;min-height:44px;border:1px solid var(--accent);border-radius:16px;background:none;color:var(--accent);font:700 16px "Chakra Petch",sans-serif}
 
 #message{position:fixed;inset:0;margin:auto;width:min(340px,calc(100% - 32px));height:fit-content;padding:26px 22px;border:1px solid var(--fil);border-radius:28px;background:var(--panneau);color:var(--texte);text-align:center}
-#message::backdrop{background:#3d0a27b8}#message[open]{animation:pouls .5s cubic-bezier(.3,1.6,.5,1)}
+#message::backdrop{background:#17020fcc}#message[open]{animation:pouls .5s cubic-bezier(.3,1.6,.5,1)}
 #message svg{width:92px}#message h2{margin:8px 0;font-size:28px}#message .or{width:100%;margin-top:20px}
-#niveauSup{position:fixed;z-index:75;top:34%;left:0;right:0;pointer-events:none;text-align:center;font:400 clamp(44px,14vw,76px)/1 var(--titre);color:var(--accent);-webkit-text-stroke:10px #fff;paint-order:stroke fill;opacity:0}
+#niveauSup{position:fixed;z-index:75;top:34%;left:0;right:0;pointer-events:none;text-align:center;font:400 clamp(44px,14vw,76px)/1 var(--titre);color:var(--accent);-webkit-text-stroke:10px var(--prune);paint-order:stroke fill;opacity:0}
 #pieces{position:fixed;inset:0;width:100%;height:100%;z-index:70;pointer-events:none}
 
 @media(max-width:350px){#nav button{font-size:12px}#nav{grid-template-columns:1fr 1fr 70px 1fr 1fr;gap:1px}}
@@ -294,7 +308,9 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 </svg>
 
 <div id="rideau" aria-hidden="true"><svg viewBox="0 0 120 92"><use href="#couronne"/></svg></div>
-<div id="decor" aria-hidden="true"><div id="rayons"></div><div id="voileDecor"></div><canvas id="braises"></canvas></div>
+<div id="decor" aria-hidden="true"><svg id="fumee" viewBox="0 0 430 640" preserveAspectRatio="none" fill="none" stroke="#ffd3e8" stroke-linecap="round"><defs><filter id="flou" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+    <g filter="url(#flou)"><path stroke-width="13" opacity=".55" d="M34 620C-20 500 96 450 58 350S-14 230 62 160 92 40 48-10"/><path stroke-width="5" d="M52 620C10 510 118 440 74 350S8 236 84 160 104 50 70-10"/></g>
+    <g filter="url(#flou)"><path stroke-width="13" opacity=".55" d="M398 620c50-110-66-170-26-270s72-110 4-190S350 40 392-10"/><path stroke-width="5" d="M384 620c40-110-76-170-38-270s70-110 8-190S330 40 366-10"/></g></svg><div id="voileDecor"></div><canvas id="braises"></canvas></div>
 
 <div id="app">
   <h1 class="cache">CasaDelDora</h1>
@@ -319,6 +335,7 @@ a.lien:active,button.lien:active{transform:scale(.97)}
       <div id="bandes" aria-hidden="true"><div class="bande b1"><div class="piste"></div></div><div class="bande b2"><div class="piste"></div></div></div>
       <button id="entrer" class="or" data-va="boutique">Entrer dans la boutique <svg class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
       <button id="astuce" class="verre">Touche le logo pour jouer</button>
+      <section id="selection" aria-labelledby="selTitre"><h2 id="selTitre">Notre sélection</h2><div id="glisse"></div></section>
       <button id="defi" class="verre" hidden><strong id="defiTitre"></strong><span id="defiTexte"></span>
         <span id="defiQuand"></span>
         <span id="chrono" role="timer"></span>
@@ -337,7 +354,7 @@ a.lien:active,button.lien:active{transform:scale(.97)}
     <section id="profil" class="vue"><h2>Mon profil</h2>
       <div id="fiche" class="verre"><div class="avatar"></div><h3></h3><p id="ident"></p><div class="xp"><span class="niv"></span><div class="jauge"><i></i></div><span id="reste"></span></div></div>
       <div class="stats"><div class="verre"><b id="stNiv"></b>Niveau</div><div class="verre"><b id="stOr"></b>Pièces</div><div class="verre"><b id="stPan"></b>Au panier</div></div>
-      <h3 id="titreCadeaux">Mes cadeaux</h3><div id="cadeaux"></div><button id="jouer" class="or">Jouer</button>
+      <h3 id="titreCadeaux">Mes cadeaux</h3><div id="cadeaux"></div><button id="jouer" class="or">Jouer</button><button id="installer" class="lien verre" hidden><span class="rond"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg></span>Installer l'application</button>
     </section>
   </main>
 </div>
@@ -388,8 +405,8 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 <div id="niveauSup" role="status"></div>
 <canvas id="pieces" aria-hidden="true"></canvas>
 
-<script src="produits.js?v=20261223-10"></script>
-<script src="jeu.js"></script>
+<script src="produits.js?v=20261223-11"></script>
+<script src="jeu.js?v=2"></script>
 <script>
 {
 /* Les articles, les prix et les liens se remplissent dans produits.js */
@@ -400,8 +417,8 @@ const PAR_NIVEAU=BOUTIQUE.piecesParNiveau,recompenses=[...BOUTIQUE.recompenses].
 const tg=window.Telegram?.WebApp;
 const essaie=f=>{try{return f()}catch{}};
 essaie(()=>{tg?.ready();tg?.expand()});
-essaie(()=>tg?.setHeaderColor("#ffd43b"));
-essaie(()=>tg?.setBackgroundColor("#ffd43b"));
+essaie(()=>tg?.setHeaderColor("#c4005f"));
+essaie(()=>tg?.setBackgroundColor("#5c0536"));
 const vibre=t=>essaie(()=>t==="ok"?tg?.HapticFeedback?.notificationOccurred("success"):tg?.HapticFeedback?.impactOccurred(t));
 
 const $=id=>document.getElementById(id),tous=s=>[...document.querySelectorAll(s)];
@@ -534,7 +551,7 @@ function boucle(t){
   b2.clearRect(0,0,W,H);
   for(const e of braises){
     e.y-=e.v*dt;if(e.y<-.03){e.y=1.03;e.x=Math.random()}
-    b2.globalAlpha=.3+.6*Math.abs(Math.sin(t/600+e.p));b2.fillStyle=e.r>1.8?"#ff5fa3":"#ffffff";
+    b2.globalAlpha=.3+.6*Math.abs(Math.sin(t/600+e.p));b2.fillStyle=e.r>1.8?"#ffd24a":"#ffffff";
     b2.beginPath();b2.arc(e.x*W+Math.sin(t/1100+e.p)*16,e.y*H,e.r,0,7);b2.fill();
   }
   if(pieces.length){
@@ -607,6 +624,10 @@ $("products").innerHTML=products.map((p,i)=>`<article class="carte ${p.disponibl
     <button class="visuel" data-voir="${esc(p.id)}" aria-label="Voir ${esc(p.nom)}">${visuel(p)}</button>
     <div class="infos"><h3>${esc(p.nom)}</h3>${prixCarte(p)}<div class="action"></div></div>
   </div></article>`).join("");
+
+const choix=products.filter(p=>p.photo&&p.disponible!==false).slice(0,6);
+$("selection").hidden=!choix.length;
+$("glisse").innerHTML=choix.map(p=>`<button data-voir="${esc(p.id)}"><img src="${esc(p.photo)}" alt=""><span>${esc(p.nom)}<b>${p.formats.length>1?"Dès ":""}${euro(Math.min(...p.formats.map(f=>f.prix)))}</b></span></button>`).join("");
 
 /* Recherche et catégories */
 let cat="";
@@ -740,6 +761,16 @@ $("order").onclick=()=>{
     ouvre(false);joue("ok");explose(innerWidth/2,innerHeight*.55,110,1.5);
     dis("Commande de démonstration","Rien n'a été envoyé. La boutique n'est pas encore reliée à Telegram.");
   }
+};
+/* ---------- Installation sur l'écran d'accueil du téléphone ---------- */
+let invite=null;
+const installee=matchMedia("(display-mode:standalone)").matches||navigator.standalone;
+$("installer").hidden=!!installee||!!tg&&tg.platform!=="unknown"||!/iphone|ipad|android/i.test(navigator.userAgent);
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();invite=e;$("installer").hidden=false});
+addEventListener("appinstalled",()=>{$("installer").hidden=true});
+$("installer").onclick=()=>{
+  if(invite){invite.prompt();invite=null;return}
+  dis("Installer l'appli",/android/i.test(navigator.userAgent)?"Ouvre le menu ⋮ de Chrome, puis choisis « Ajouter à l'écran d'accueil ».":"Dans Safari, appuie sur le bouton Partager, puis sur « Sur l'écran d'accueil ».");
 };
 hud();maj();majDefi();va("accueil");
 setTimeout(()=>document.body.classList.remove("debut"),2200);

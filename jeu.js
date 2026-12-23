@@ -138,12 +138,12 @@ function creeJeu(options){
     c.save();
     if(secousse>0)c.translate((Math.random()-.5)*secousse,(Math.random()-.5)*secousse);
     /* ciel et soleil */
-    c.fillStyle="#ffe27a";c.fillRect(-20,-20,W+40,hor+30);
-    c.fillStyle="#fff3bf";c.beginPath();c.arc(cx,hor,H*.17,Math.PI,0);c.fill();
-    c.fillStyle="#ffb1cf";
+    c.fillStyle="#a3005a";c.fillRect(-20,-20,W+40,hor+30);
+    c.fillStyle="#ffc21f";c.beginPath();c.arc(cx,hor,H*.17,Math.PI,0);c.fill();
+    c.fillStyle="#5c0536";
     for(let i=0;i<13;i++){const l=W/12,h=H*(.035+.06*Math.abs(Math.sin(i*2.7)));c.fillRect(i*l-l/2,hor-h,l*.86,h+2)}
     /* sol, piste, lignes */
-    c.fillStyle="#ffc21f";c.fillRect(-20,hor,W+40,H-hor+20);
+    c.fillStyle="#d1006a";c.fillRect(-20,hor,W+40,H-hor+20);
     const loin=70,pres=-3.2;
     poly("#ff9fc4",[px(-1.62,loin),py(0,loin)],[px(1.62,loin),py(0,loin)],[px(1.62,pres),py(0,pres)],[px(-1.62,pres),py(0,pres)]);
     for(let z=-(dist%4)-4+.01;z<loin;z+=4){const a=Math.max(pres,z),b=Math.max(pres,z+2);if(b>a)poly("#ffb1cf",[px(-1.62,b),py(0,b)],[px(1.62,b),py(0,b)],[px(1.62,a),py(0,a)],[px(-1.62,a),py(0,a)])}
