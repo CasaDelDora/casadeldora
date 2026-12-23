@@ -231,7 +231,7 @@ a.lien:active{transform:scale(.97)}
 #livForm,#livEnvoi{display:grid;gap:12px;padding:0 18px calc(18px + var(--bas))}#livForm[hidden],#livEnvoi[hidden]{display:none}
 #livForm label{display:grid;gap:4px;font-weight:600}
 #livraison textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--fil);border-radius:16px;background:#fff;color:inherit;font:600 16px/1.4 "Chakra Petch",sans-serif;resize:none}
-#livraison p,#livraison ol{margin:0}#livraison ol{padding-left:22px;display:grid;gap:4px;font-weight:600}
+#livraison p,#livraison ol{margin:0}#livDeja{display:grid;gap:10px;padding:14px;border-radius:18px;background:var(--creux)}#livDeja[hidden]{display:none}#livraison ol{padding-left:22px;display:grid;gap:4px;font-weight:600}
 #livraison .or{width:100%;min-height:54px;font-size:18px}#livraison .lien{display:block;text-align:center;min-height:44px;border:1px solid var(--accent);border-radius:16px;background:none;color:var(--accent);font:700 16px "Chakra Petch",sans-serif}
 
 #message{position:fixed;inset:0;margin:auto;width:min(340px,calc(100% - 32px));height:fit-content;padding:26px 22px;border:1px solid var(--fil);border-radius:28px;background:var(--panneau);color:var(--texte);text-align:center}
@@ -347,6 +347,7 @@ a.lien:active{transform:scale(.97)}
     <ol><li>Appuie sur « Ouvrir Signal ».</li><li>Dans la conversation, appuie longuement puis « Coller ».</li><li>Appuie sur la flèche pour envoyer.</li></ol>
     <textarea id="livTexte" rows="8" readonly aria-label="Message à envoyer"></textarea>
     <button id="livOuvrir" type="button" class="or">Ouvrir Signal</button>
+    <div id="livDeja" hidden><p><b>Tu nous as déjà écrit sur Signal ?</b> Appuie ci-dessous, choisis Signal puis notre conversation : ton message est déjà écrit.</p><button id="livPartager" type="button" class="or">Envoyer sans coller</button></div>
     <button id="livCopier" type="button" class="lien">Copier à nouveau</button>
     <button id="livFini" type="button" class="lien">C'est envoyé, vider mon panier</button>
   </div>
@@ -360,7 +361,7 @@ a.lien:active{transform:scale(.97)}
 <div id="niveauSup" role="status"></div>
 <canvas id="pieces" aria-hidden="true"></canvas>
 
-<script src="produits.js?v=20261223-7"></script>
+<script src="produits.js?v=20261223-8"></script>
 <script src="jeu.js"></script>
 <script>
 {
@@ -663,6 +664,12 @@ $("livForm").onsubmit=e=>{
   copie();vibre("ok");
 };
 $("livCopier").onclick=copie;
+/* Le menu Partager du téléphone peut transmettre le texte à Signal. Absent de certains navigateurs : le bloc reste alors caché. */
+$("livDeja").hidden=!navigator.share;
+$("livPartager").onclick=async()=>{
+  try{await navigator.share({text:$("livTexte").value})}
+  catch(e){if(e.name!=="AbortError")$("livEtat").textContent="Le partage n'a pas marché ici. Appuie sur « Ouvrir Signal » et colle ton message :"}
+};
 $("livOuvrir").onclick=()=>{const s=BOUTIQUE.contactSignal;tg&&tg.platform!=="unknown"?tg.openLink(s):window.open(s,"_blank")};
 $("livFini").onclick=()=>{
   if(cadeauSignal!==null){utilises.push(cadeauSignal);essaie(()=>localStorage.setItem("cdd-cadeaux",JSON.stringify(utilises)))}
