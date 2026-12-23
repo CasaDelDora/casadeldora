@@ -170,9 +170,9 @@ function creeJeu(options){
       const l=Math.max(W*1.25,hor*1.25),h2=l*mur.naturalHeight/mur.naturalWidth,k=(l-W)/2;
       c.save();c.beginPath();c.rect(-20,-20,W+40,hor+22);c.clip();c.drawImage(mur,-k+Math.sin(dist/160)*k*.9-j.x*8,-h2*.13,l,h2);c.restore();
     }
-    let gr=c.createLinearGradient(0,0,0,hor);gr.addColorStop(0,"#3d062680");gr.addColorStop(.55,"#c4005f55");gr.addColorStop(1,"#ff8a00e0");c.fillStyle=gr;c.fillRect(-20,-20,W+40,hor+22);
+    let gr=c.createLinearGradient(0,0,0,hor);gr.addColorStop(0,"#c4005f40");gr.addColorStop(.55,"#c4005f55");gr.addColorStop(1,"#ff8a00e0");c.fillStyle=gr;c.fillRect(-20,-20,W+40,hor+22);
     c.fillStyle="#ffe14a";c.beginPath();c.arc(cx,hor,H*.12,Math.PI,0);c.fill();
-    c.fillStyle="#3d0626";
+    c.fillStyle="#a00050";
     for(let i=0;i<13;i++){const l=W/12,h=H*(.02+.045*Math.abs(Math.sin(i*2.7)));c.fillRect(i*l-l/2,hor-h,l*.86,h+2)}
     /* sol, piste, lignes */
     gr=c.createLinearGradient(0,hor,0,H);gr.addColorStop(0,"#ff8a00");gr.addColorStop(.18,"#f0067c");gr.addColorStop(1,"#8f0050");c.fillStyle=gr;c.fillRect(-20,hor,W+40,H-hor+20);
