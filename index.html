@@ -10,7 +10,7 @@
 <link rel="icon" href="icones/icone-192.png"><link rel="apple-touch-icon" href="icones/icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="CasaDelDora"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="preload" as="image" href="logo.webp">
+<link rel="preload" as="image" href="mur.webp"><link rel="preload" as="image" href="logo-2.webp">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Chakra+Petch:wght@500;600;700&display=swap">
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -47,13 +47,15 @@ h2{font:400 32px/1.05 var(--titre);color:var(--texte)}
 @keyframes pouls{from{transform:scale(.3) rotate(-14deg);opacity:0}}
 
 /* ---------- Décor : lueur claire derrière le logo ---------- */
-#decor{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(95% 46% at 50% 30%,#ff3d9f,#f0067c 45%,#c4005f00 100%),linear-gradient(#c4005f,#b00058 45%,#5c0536)}
-#fumee{position:absolute;left:50%;top:0;width:max(100%,430px);height:min(76%,640px);transform:translateX(-50%);opacity:.55}
-#fumee g{animation:derive 16s ease-in-out infinite alternate}#fumee g+g{animation-duration:21s;animation-direction:alternate-reverse}
-@keyframes derive{from{transform:translate(-9px,12px)}to{transform:translate(12px,-14px)}}
-#voileDecor{position:absolute;inset:0;background:linear-gradient(#a80055,#6e0641 45%,#3d0626);opacity:0;transition:opacity .5s}
-body:not([data-vue=accueil]) #voileDecor{opacity:.94}
+#decor{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--fond)}
+#mur{position:absolute;left:0;right:0;top:0;height:125%;background:url(mur.webp) 50% 0/cover no-repeat;will-change:transform}
+#lueur{position:absolute;inset:0;background:radial-gradient(75% 27% at 50% 31%,#f0067ce0,#f0067c00)}
+#voileDecor{position:absolute;inset:0;background:linear-gradient(#5c0536,#3d0626);opacity:0;transition:opacity .5s}
+body:not([data-vue=accueil]) #voileDecor{opacity:.8}
 #braises{position:absolute;inset:0;width:100%;height:100%}
+
+#tete strong,.vue>h2,#selection h2,#avis h2{-webkit-text-stroke:7px var(--prune);paint-order:stroke fill;letter-spacing:.4px}
+#avis>p{width:fit-content;margin-inline:auto!important;padding:3px 13px;border-radius:12px;background:var(--prune)}
 
 /* ---------- Tête : marque, son, joueur ---------- */
 #app{max-width:620px;margin:auto;padding:max(14px,env(safe-area-inset-top,0px)) 14px calc(118px + var(--bas))}
@@ -85,11 +87,11 @@ body[data-vue=accueil] #accueil,body[data-vue=boutique] #boutique,body[data-vue=
 #logo{display:block;position:relative;width:min(100%,470px);aspect-ratio:1080/568;margin:16px auto 0;padding:0;perspective:900px;}
 .debut #logo{animation:entree .9s .9s cubic-bezier(.2,1.5,.4,1) backwards}
 @keyframes entree{from{transform:scale(.4) translateY(60px);opacity:0}}
-#logo>span{display:block;transition:transform .16s ease-out}
+#logo>span{display:block;transition:transform .16s ease-out;filter:drop-shadow(0 10px 14px #26041a99)}
 #flotte{display:block;position:relative;animation:flotte 5s ease-in-out infinite}
 @keyframes flotte{50%{transform:translateY(-9px) rotate(.8deg)}}
 #logo img{display:block;width:100%;height:auto}
-#eclat{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(logo.webp) 0 0/100% auto no-repeat;mask:url(logo.webp) 0 0/100% auto no-repeat}
+#eclat{position:absolute;inset:0;overflow:hidden;-webkit-mask:url(logo-2.webp) 0 0/100% auto no-repeat;mask:url(logo-2.webp) 0 0/100% auto no-repeat}
 #eclat::before{content:"";position:absolute;inset:-20% auto -20% 0;width:32%;background:linear-gradient(90deg,transparent,#fff9,transparent);animation:balaye 5s 2.2s ease-in-out infinite both}
 @keyframes balaye{0%{transform:translateX(-160%) skewX(-20deg)}32%,100%{transform:translateX(440%) skewX(-20deg)}}
 .etoile{position:absolute;width:56px;height:56px;margin:-28px;background:radial-gradient(#fff,#ffe680 40%,#ffc21a);clip-path:polygon(50% 0,54% 46%,100% 50%,54% 54%,50% 100%,46% 54%,0 50%,46% 46%);animation:scintille 3.2s infinite both}
@@ -108,7 +110,7 @@ body[data-vue=accueil] #accueil,body[data-vue=boutique] #boutique,body[data-vue=
 .or{position:relative;overflow:hidden;min-height:44px;padding:0 16px;border-radius:16px;border:0;background:var(--metal);color:var(--encre);font-weight:700;font-size:16px;box-shadow:0 3px 0 var(--ombre);transition:transform .1s,box-shadow .1s}
 .or:active{transform:translateY(3px);box-shadow:none}
 .or:disabled{filter:saturate(.3);opacity:.5;cursor:default}
-#entrer{display:flex;align-items:center;justify-content:center;gap:14px;width:min(100%,330px);min-height:58px;margin:14px auto 0;border-radius:22px;font-size:19px}
+#entrer{display:flex;align-items:center;justify-content:center;gap:14px;width:min(100%,330px);min-height:58px;margin:14px auto 0;border-radius:22px;font-size:19px;box-shadow:0 0 0 4px var(--prune),0 7px 0 4px var(--prune),0 12px 34px #ffb41f80}
 #entrer .ico{animation:pousse 1.1s ease-in-out infinite;stroke-width:2.4}
 @keyframes pousse{50%{transform:translateX(6px)}}
 #entrer::after{content:"";position:absolute;inset:0 auto 0 0;width:60px;background:linear-gradient(90deg,transparent,#fffb,transparent);animation:file 3.2s infinite both}
@@ -133,7 +135,7 @@ body[data-vue=accueil] #accueil,body[data-vue=boutique] #boutique,body[data-vue=
 #selection{margin-top:26px}#selection h2,#avis h2{font-size:25px}
 #selection h2{margin:0 4px 12px}
 #glisse{display:flex;gap:11px;margin:0 -14px;padding:0 14px 4px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:14px;scrollbar-width:none}
-#glisse button{position:relative;flex:none;width:168px;height:212px;padding:0;border-radius:22px;border:1px solid var(--fil);overflow:hidden;scroll-snap-align:start;text-align:left;background:var(--panneau)}
+#glisse button{box-shadow:0 0 0 3px var(--prune);position:relative;flex:none;width:168px;height:212px;padding:0;border-radius:22px;border:1px solid var(--fil);overflow:hidden;scroll-snap-align:start;text-align:left;background:var(--panneau)}
 #glisse button:active{transform:scale(.97)}
 #glisse img{display:block;width:100%;height:100%;object-fit:cover}
 #glisse span{position:absolute;inset:auto 0 0;padding:44px 13px 12px;background:linear-gradient(#26041a00,#26041af2 62%);font-weight:700;font-size:16px;line-height:1.25}
@@ -155,7 +157,9 @@ body[data-vue=accueil] #accueil,body[data-vue=boutique] #boutique,body[data-vue=
 
 /* catalogue */
 #products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}@media(min-width:560px){#products{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.carte{position:relative;overflow:hidden;border-radius:22px;padding:2px;background:var(--fil);animation:monte .55s calc(var(--i)*.07s) cubic-bezier(.2,1.3,.4,1) backwards}
+.carte{position:relative;overflow:hidden;border-radius:22px;padding:2.500px;background:linear-gradient(135deg,#ffd21f,#ff2f97 38%,#ff2f97 62%,#ffd21f) 0 0/260% 260%;box-shadow:0 8px 22px #17020f80;animation:monte .55s calc(var(--i)*.07s) cubic-bezier(.2,1.3,.4,1) backwards}
+.carte::before{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 42%,#ffffff59 50%,transparent 58%) 0 0/300% 100% no-repeat;animation:reflet 6s calc(1.500s + var(--i)*.4s) ease-in-out infinite both}
+@keyframes reflet{0%{background-position:130% 0}35%,100%{background-position:-40% 0}}
 @keyframes monte{from{transform:translateY(60px) scale(.88);opacity:0}}
 .dedans{position:relative;height:100%;display:flex;flex-direction:column;border-radius:20.5px;overflow:hidden;background:var(--panneau)}
 .visuel{position:relative;width:100%;padding:0;aspect-ratio:1/1.02;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,var(--c1),var(--c2))}
@@ -308,14 +312,12 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 </svg>
 
 <div id="rideau" aria-hidden="true"><svg viewBox="0 0 120 92"><use href="#couronne"/></svg></div>
-<div id="decor" aria-hidden="true"><svg id="fumee" viewBox="0 0 430 640" preserveAspectRatio="none" fill="none" stroke="#ffd3e8" stroke-linecap="round"><defs><filter id="flou" x="-30%" y="-10%" width="160%" height="120%"><feGaussianBlur stdDeviation="7"/></filter></defs>
-    <g filter="url(#flou)"><path stroke-width="13" opacity=".55" d="M34 620C-20 500 96 450 58 350S-14 230 62 160 92 40 48-10"/><path stroke-width="5" d="M52 620C10 510 118 440 74 350S8 236 84 160 104 50 70-10"/></g>
-    <g filter="url(#flou)"><path stroke-width="13" opacity=".55" d="M398 620c50-110-66-170-26-270s72-110 4-190S350 40 392-10"/><path stroke-width="5" d="M384 620c40-110-76-170-38-270s70-110 8-190S330 40 366-10"/></g></svg><div id="voileDecor"></div><canvas id="braises"></canvas></div>
+<div id="decor" aria-hidden="true"><div id="mur"></div><div id="lueur"></div><div id="voileDecor"></div><canvas id="braises"></canvas></div>
 
 <div id="app">
   <h1 class="cache">CasaDelDora</h1>
   <header id="tete">
-    <img src="logo.webp" alt="" width="1080" height="568">
+    <img src="logo-2.webp" alt="" width="1080" height="568">
     <strong>CasaDelDora</strong>
     <button id="son" class="rond" aria-label="Sons du jeu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="onde" d="M15.500 9a4.500 4.500 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/><path class="croix" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
   </header>
@@ -328,7 +330,7 @@ a.lien:active,button.lien:active{transform:scale(.97)}
   <main>
     <section id="accueil" class="vue">
       <button id="logo" aria-label="Lancer le jeu"><span id="incline"><span id="flotte">
-        <img src="logo.webp" width="1080" height="568" alt="">
+        <img src="logo-2.webp" width="1080" height="568" alt="">
         <span id="eclat"></span>
         <i class="etoile" style="left:15%;top:35%"></i><i class="etoile" style="left:85%;top:36%;animation-delay:1.1s"></i><i class="etoile" style="left:50%;top:8%;animation-delay:2s"></i>
       </span></span></button>
@@ -405,8 +407,8 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 <div id="niveauSup" role="status"></div>
 <canvas id="pieces" aria-hidden="true"></canvas>
 
-<script src="produits.js?v=20261223-11"></script>
-<script src="jeu.js?v=2"></script>
+<script src="produits.js?v=20261223-12"></script>
+<script src="jeu.js?v=3"></script>
 <script>
 {
 /* Les articles, les prix et les liens se remplissent dans produits.js */
@@ -537,25 +539,38 @@ function vole(de){
   n.style.cssText=`position:fixed;z-index:65;pointer-events:none;width:64px;left:${a.left+a.width/2-32}px;top:${a.top+a.height/2-24}px`;
   n.innerHTML=couronne;document.body.append(n);
   const cx=c.left+c.width/2,cy=c.top+c.height/2,dx=cx-a.left-a.width/2,dy=cy-a.top-a.height/2;
-  n.animate([{transform:"scale(1)"},{transform:`translate(${dx*.4}px,${dy*.3-100}px) scale(1.25) rotate(-25deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(30deg)`}],{duration:580,easing:"ease-in-out"}).onfinish=()=>{n.remove();explose(cx,cy,10,.6)};
+  n.animate([{transform:"scale(1)"},{transform:`translate(${dx*.4}px,${dy*.3-100}px) scale(1.25) rotate(-25deg)`,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.3) rotate(30deg)`}],{duration:580,easing:"ease-in-out"}).onfinish=()=>{n.remove();peinture(cx,cy,22,1.3);explose(cx,cy,10,.6)};
 }
 
+/* Éclaboussures de peinture sous le doigt */
+let taches=[];
+function peinture(x,y,n=9,force=1){
+  if(calme)return;
+  for(let i=0;i<n&&taches.length<160;i++){const a=Math.random()*6.28,v=(60+Math.random()*230)*force;taches.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-70,r:3+Math.random()*8*force,k:["#ffd21f","#ff2f97","#ffffff","#ff8a00"][i%4],vie:1})}
+}
+addEventListener("pointerdown",e=>{if(!document.body.classList.contains("joue"))peinture(e.clientX,e.clientY)},{passive:true});
+/* Le logo s'incline vers le doigt */
+if(!calme)addEventListener("pointermove",e=>{if(document.body.dataset.vue==="accueil")$("incline").style.transform=`rotateY(${(e.clientX/innerWidth-.5)*16}deg) rotateX(${(.35-e.clientY/innerHeight)*12}deg)`},{passive:true});
+const mur=$("mur");
 let avant=performance.now(),affiche=0,cible=0;
 const ecrisTotal=()=>{$("total").textContent=euro(affiche)};
 function boucle(t){
   const dt=Math.min(.05,(t-avant)/1000);avant=t;
-  if(document.body.classList.contains("joue")&&!pieces.length){requestAnimationFrame(boucle);return}
+  if(document.body.classList.contains("joue")&&!pieces.length&&!taches.length){requestAnimationFrame(boucle);return}
   if(document.body.dataset.vue==="accueil")for(const p of pistes)if(p.w){
     p.x=(p.x+58*dt)%p.w;p.el.style.transform=`translate3d(${p.sens>0?-p.x:p.x-p.w}px,0,0)`;
   }
+  mur.style.transform=`translate3d(0,${-Math.min(H*.2,scrollY*.16)}px,0)`;
   b2.clearRect(0,0,W,H);
   for(const e of braises){
     e.y-=e.v*dt;if(e.y<-.03){e.y=1.03;e.x=Math.random()}
     b2.globalAlpha=.3+.6*Math.abs(Math.sin(t/600+e.p));b2.fillStyle=e.r>1.8?"#ffd24a":"#ffffff";
     b2.beginPath();b2.arc(e.x*W+Math.sin(t/1100+e.p)*16,e.y*H,e.r,0,7);b2.fill();
   }
-  if(pieces.length){
+  if(pieces.length||taches.length){
     p2.clearRect(0,0,W,H);
+    for(const c of taches){c.vy+=620*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.vie-=dt*1.7;p2.fillStyle=c.k;p2.beginPath();p2.arc(c.x,c.y,Math.max(0,c.r*Math.min(1,c.vie*1.6)),0,7);p2.fill()}
+    taches=taches.filter(c=>c.vie>0);
     for(const c of pieces){
       c.vy+=1100*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;c.t+=c.w*dt;
       const e=Math.max(.12,Math.abs(Math.cos(c.t))),rond=(r,y)=>{p2.beginPath();p2.ellipse(c.x,y,r*e,r,0,0,7)};
@@ -564,7 +579,7 @@ function boucle(t){
       p2.strokeStyle="#e07a00";p2.lineWidth=1.5;rond(c.r*.6,c.y);p2.stroke();
     }
     pieces=pieces.filter(c=>c.y<H+30);
-    if(!pieces.length)p2.clearRect(0,0,W,H);
+    if(!pieces.length&&!taches.length)p2.clearRect(0,0,W,H);
   }
   if(affiche!==cible){affiche+=(cible-affiche)*Math.min(1,dt*11);if(Math.abs(cible-affiche)<.02)affiche=cible;ecrisTotal()}
   requestAnimationFrame(boucle);
@@ -573,6 +588,7 @@ if(!calme)requestAnimationFrame(boucle);
 
 /* ---------- Le logo lance le jeu ---------- */
 const jeu=creeJeu({
+  photos:products.filter(p=>p.photo).map(p=>p.photo),mur:"mur.webp",
   son:joue,vibre,
   ouvre(){essaie(()=>tg?.disableVerticalSwipes?.());$("app").inert=$("nav").inert=true;retour()},
   ferme(){essaie(()=>tg?.enableVerticalSwipes?.());$("app").inert=$("nav").inert=false;$("logo").focus({preventScroll:true});retour()},
