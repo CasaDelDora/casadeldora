@@ -16,6 +16,10 @@
    - disponible : true, ou false pour afficher "Épuisé".
    ============================================================ */
 const BOUTIQUE = {
+  // Ton lien Signal. S'il est rempli, toutes les commandes passent par Signal.
+  // Vide = les commandes passent par Telegram.
+  contactSignal: "https://signal.me/#eu/wpT0jdbfRLTkLUVoUtYIdeZd0fhdqoK6YsxuQCLVaNjR2LeAbHJD2p9xZiG0p5Z2",
+
   // Ton pseudo Telegram SANS le @. Sert à recevoir la commande par message
   // quand la boutique n'est pas ouverte depuis un bouton du clavier du bot.
   contactTelegram: "",

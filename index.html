@@ -225,6 +225,15 @@ a.lien:active{transform:scale(.97)}
 #total{font:400 34px/1 var(--titre);color:var(--accent)}
 #order{width:100%;min-height:56px;font-size:19px;border-radius:20px;margin-bottom:8px}
 
+#livraison{inset:auto 0 0;width:100%;max-width:620px;max-height:94%;margin:auto auto 0;padding:0;border:1px solid var(--fil);border-bottom:0;border-radius:30px 30px 0 0;background:var(--panneau);color:var(--texte);overflow-y:auto}
+#livraison[open]{animation:leve .35s cubic-bezier(.2,1.1,.3,1)}#livraison::backdrop{background:#3d0a27b8}
+#livraison header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 18px 10px}#livraison h2{font-size:27px}
+#livForm,#livEnvoi{display:grid;gap:12px;padding:0 18px calc(18px + var(--bas))}#livForm[hidden],#livEnvoi[hidden]{display:none}
+#livForm label{display:grid;gap:4px;font-weight:600}
+#livraison textarea{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--fil);border-radius:16px;background:#fff;color:inherit;font:600 16px/1.4 "Chakra Petch",sans-serif;resize:none}
+#livraison p,#livraison ol{margin:0}#livraison ol{padding-left:22px;display:grid;gap:4px;font-weight:600}
+#livraison .or{width:100%;min-height:54px;font-size:18px}#livraison .lien{display:block;text-align:center;min-height:44px;border:1px solid var(--accent);border-radius:16px;background:none;color:var(--accent);font:700 16px "Chakra Petch",sans-serif}
+
 #message{position:fixed;inset:0;margin:auto;width:min(340px,calc(100% - 32px));height:fit-content;padding:26px 22px;border:1px solid var(--fil);border-radius:28px;background:var(--panneau);color:var(--texte);text-align:center}
 #message::backdrop{background:#3d0a27b8}#message[open]{animation:pouls .5s cubic-bezier(.3,1.6,.5,1)}
 #message svg{width:92px}#message h2{margin:8px 0;font-size:28px}#message .or{width:100%;margin-top:20px}
@@ -325,6 +334,23 @@ a.lien:active{transform:scale(.97)}
   <header><h2 id="artNom"></h2><button id="artFermer" class="rond" aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
   <div id="artCorps"></div><div id="artPied"></div>
 </dialog>
+<dialog id="livraison" aria-labelledby="livTitre">
+  <header><h2 id="livTitre">Ma livraison</h2><button id="livFermer" type="button" class="rond" aria-label="Fermer"><svg class="ico" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+  <form id="livForm">
+    <label>Adresse complète<textarea name="adresse" rows="3" autocomplete="street-address" maxlength="250" placeholder="Rue, code postal, ville" required></textarea></label>
+    <label>Ton message (facultatif)<textarea name="note" rows="4" maxlength="600" placeholder="Écris ce que tu veux"></textarea></label>
+    <p>Ces informations servent seulement à écrire ton message. L'appli ne les enregistre pas.</p>
+    <button class="or">Préparer mon message</button>
+  </form>
+  <div id="livEnvoi" hidden>
+    <p id="livEtat" role="status"></p>
+    <ol><li>Appuie sur « Ouvrir Signal ».</li><li>Dans la conversation, appuie longuement puis « Coller ».</li><li>Appuie sur la flèche pour envoyer.</li></ol>
+    <textarea id="livTexte" rows="8" readonly aria-label="Message à envoyer"></textarea>
+    <button id="livOuvrir" type="button" class="or">Ouvrir Signal</button>
+    <button id="livCopier" type="button" class="lien">Copier à nouveau</button>
+    <button id="livFini" type="button" class="lien">C'est envoyé, vider mon panier</button>
+  </div>
+</dialog>
 <dialog id="message" aria-labelledby="msgTitre"><svg viewBox="0 0 120 92" aria-hidden="true"><use href="#couronne"/></svg><h2 id="msgTitre"></h2><p id="msgTexte"></p><button class="or" id="msgOk">Continuer</button></dialog>
 <div id="jeu" role="dialog" aria-modal="true" aria-labelledby="jeuTitre" hidden>
   <canvas id="jeuToile"></canvas>
@@ -334,7 +360,7 @@ a.lien:active{transform:scale(.97)}
 <div id="niveauSup" role="status"></div>
 <canvas id="pieces" aria-hidden="true"></canvas>
 
-<script src="produits.js?v=20261223-6"></script>
+<script src="produits.js?v=20261223-7"></script>
 <script src="jeu.js"></script>
 <script>
 {
@@ -519,7 +545,7 @@ function va(v){
 }
 const ouvert=()=>document.body.classList.contains("ouvert");
 const retour=()=>essaie(()=>jeu.ouvert()||$("article").open||ouvert()||document.body.dataset.vue!=="accueil"?tg?.BackButton?.show():tg?.BackButton?.hide());
-essaie(()=>tg?.BackButton?.onClick(()=>jeu.ouvert()?jeu.ferme():$("article").open?$("article").close():ouvert()?ouvre(false):va("accueil")));
+essaie(()=>tg?.BackButton?.onClick(()=>jeu.ouvert()?jeu.ferme():$("livraison").open?$("livraison").close():$("article").open?$("article").close():ouvert()?ouvre(false):va("accueil")));
 for(const b of tous("[data-va]"))b.addEventListener("click",()=>{joue("onglet");vibre("light");va(b.dataset.va)});
 
 /* ---------- Réseaux ---------- */
@@ -615,12 +641,39 @@ function ouvre(o){
 }
 $("sac").onclick=()=>{joue("onglet");vibre("light");ouvre(true)};
 $("voile").onclick=$("fermer").onclick=()=>ouvre(false);
-addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("message").open&&ouvert())ouvre(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("message").open&&!$("livraison").open&&ouvert())ouvre(false)});
 function dis(titre,texte){$("msgTitre").textContent=titre;$("msgTexte").textContent=texte;$("message").showModal()}
 $("msgOk").onclick=()=>$("message").close();
+const ecrisCommande=(l,don,remise,total)=>"Bonjour, je voudrais commander :\n"+l.map(x=>`- ${x.q} x ${x.p.nom} (${x.f.nom}) : ${euro(x.f.prix*x.q)}`).join("\n")+(don?`\nCadeau du niveau ${don.niveau} : -${euro(remise)}`:"")+`\nTotal : ${euro(total)}`;
+/* ---------- Commande par Signal : Signal n'accepte pas de texte dans ses liens, le client colle donc le message ---------- */
+let cadeauSignal=null;
+async function copie(){
+  const z=$("livTexte");let ok=false;
+  try{await navigator.clipboard.writeText(z.value);ok=true}catch{z.focus();z.select();z.setSelectionRange(0,z.value.length);ok=!!essaie(()=>document.execCommand("copy"))}
+  $("livEtat").textContent=ok?"✅ Ta commande est copiée. Il reste à la coller dans Signal :":"La copie automatique a échoué. Sélectionne le message ci-dessous, copie-le, puis :";
+}
+$("livForm").onsubmit=e=>{
+  e.preventDefault();
+  const l=lignes(),d=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,v.trim()]));
+  if(!d.adresse){e.target.elements.adresse.value="";e.target.reportValidity();return}
+  const brut=l.reduce((s,x)=>s+x.f.prix*x.q,0),don=meilleure(brut),remise=don?Math.min(don.remise,brut):0;
+  cadeauSignal=don?don.niveau:null;
+  $("livTexte").value=ecrisCommande(l,don,remise,brut-remise)+`\n\nAdresse : ${d.adresse}`+(d.note?`\n\nMessage : ${d.note}`:"");
+  $("livForm").hidden=true;$("livEnvoi").hidden=false;$("livTitre").textContent="Envoie ta commande";$("livraison").scrollTop=0;
+  copie();vibre("ok");
+};
+$("livCopier").onclick=copie;
+$("livOuvrir").onclick=()=>{const s=BOUTIQUE.contactSignal;tg&&tg.platform!=="unknown"?tg.openLink(s):window.open(s,"_blank")};
+$("livFini").onclick=()=>{
+  if(cadeauSignal!==null){utilises.push(cadeauSignal);essaie(()=>localStorage.setItem("cdd-cadeaux",JSON.stringify(utilises)))}
+  for(const c in cart)delete cart[c];
+  $("livForm").reset();$("livTexte").value="";$("livraison").close();ouvre(false);maj();joue("ok");explose(innerWidth/2,innerHeight*.55,90,1.5);
+};
+$("livFermer").onclick=()=>$("livraison").close();
 $("order").onclick=()=>{
   const l=lignes();if(!l.length)return;
   const brut=l.reduce((s,x)=>s+x.f.prix*x.q,0),don=meilleure(brut),remise=don?Math.min(don.remise,brut):0,total=brut-remise,dansTelegram=!!tg&&tg.platform!=="unknown";
+  if(BOUTIQUE.contactSignal){$("livForm").hidden=false;$("livEnvoi").hidden=true;$("livTitre").textContent="Ma livraison";$("livraison").showModal();$("livraison").scrollTop=0;return}
   /* sendData ne marche que depuis un bouton du clavier du bot ; dans ce mode, Telegram laisse initData vide. */
   if(dansTelegram&&!tg.initData){
     try{
@@ -630,7 +683,7 @@ $("order").onclick=()=>{
       maj();joue("ok");vibre("ok");explose(innerWidth/2,innerHeight*.55,90,1.5);
     }catch{dis("Envoi impossible","La commande n'est pas partie. Réessaie dans un instant.")}
   }else if(BOUTIQUE.contactTelegram){
-    const texte="Bonjour, je voudrais commander :\n"+l.map(x=>`- ${x.q} x ${x.p.nom} (${x.f.nom}) : ${euro(x.f.prix*x.q)}`).join("\n")+(don?`\nCadeau du niveau ${don.niveau} : -${euro(remise)}`:"")+`\nTotal : ${euro(total)}`;
+    const texte=ecrisCommande(l,don,remise,total);
     const lien=`https://t.me/${encodeURIComponent(BOUTIQUE.contactTelegram)}?text=${encodeURIComponent(texte)}`;
     dansTelegram?tg.openTelegramLink(lien):window.open(lien,"_blank");
   }else{
