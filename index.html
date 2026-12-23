@@ -288,10 +288,6 @@ a.lien:active,button.lien:active{transform:scale(.97)}
 #livraison .or{width:100%;min-height:54px;font-size:18px}#livraison .lien{display:block;width:100%;text-align:center;min-height:44px;border:1px solid var(--accent);border-radius:16px;background:none;color:var(--accent);font:700 16px "Chakra Petch",sans-serif}
 
 #article label small{font-weight:600;font-size:13px;color:var(--doux)}
-#age{position:fixed;inset:0;margin:auto;width:min(350px,calc(100% - 32px));height:fit-content;padding:24px 22px;border:3px solid var(--fil);border-radius:28px;background:linear-gradient(#e0127a,var(--panneau));color:var(--texte);text-align:center}
-#age::backdrop{background:#c4005f url(mur.webp) 50% 0/cover}
-#age img{display:block;width:100%;height:auto}#age h2{margin:14px 0 8px;font-size:31px}#age .or{width:100%;min-height:56px;margin-top:18px;font-size:19px}
-#ageNon{width:100%;min-height:48px;margin-top:12px;border:2px solid var(--fil);border-radius:16px;font-weight:700}
 #message{position:fixed;inset:0;margin:auto;width:min(340px,calc(100% - 32px));height:fit-content;padding:26px 22px;border:3px solid var(--fil);border-radius:28px;background:var(--panneau);color:var(--texte);text-align:center}
 #message::backdrop{background:#8f0047c7}#message[open]{animation:pouls .5s cubic-bezier(.3,1.6,.5,1)}
 #message svg{width:92px}#message h2{margin:8px 0;font-size:28px}#message .or{width:100%;margin-top:20px}
@@ -428,7 +424,6 @@ a.lien:active,button.lien:active{transform:scale(.97)}
     </div>
   </div>
 </dialog>
-<dialog id="age" aria-labelledby="ageTitre"><img src="logo-2.webp" width="1080" height="568" alt="CasaDelDora"><h2 id="ageTitre">As-tu 18 ans ou plus ?</h2><p id="ageTexte">Cette boutique vend des produits au CBD. Elle est réservée aux adultes.</p><button id="ageOui" class="or">Oui, j'ai 18 ans ou plus</button><button id="ageNon">Non</button></dialog>
 <dialog id="message" aria-labelledby="msgTitre"><svg viewBox="0 0 120 92" aria-hidden="true"><use href="#couronne"/></svg><h2 id="msgTitre"></h2><p id="msgTexte"></p><button class="or" id="msgOk">Continuer</button></dialog>
 <div id="jeu" role="dialog" aria-modal="true" aria-labelledby="jeuTitre" hidden>
   <canvas id="jeuToile"></canvas>
@@ -823,16 +818,6 @@ $("order").onclick=()=>{
     dis("Commande de démonstration","Rien n'a été envoyé. La boutique n'est pas encore reliée à Telegram.");
   }
 };
-/* ---------- Entrée réservée aux adultes : demandée une fois par appareil ---------- */
-let majeur=essaie(()=>localStorage.getItem("cdd-majeur"))==="1";
-if(!majeur){
-  $("age").showModal();
-  $("age").oncancel=e=>e.preventDefault();
-  $("age").onclose=()=>{if(!majeur)$("age").showModal()};
-  $("ageOui").onclick=()=>{majeur=true;essaie(()=>localStorage.setItem("cdd-majeur","1"));$("age").close();joue("ok");explose(innerWidth/2,innerHeight*.5,50,1.2)};
-  $("ageNon").onclick=()=>{$("ageTitre").textContent="Reviens à tes 18 ans";$("ageTexte").textContent="La boutique est réservée aux adultes. À bientôt !";$("ageOui").hidden=$("ageNon").hidden=true};
-}
-
 /* ---------- Installation sur l'écran d'accueil du téléphone ---------- */
 let invite=null;
 const installee=matchMedia("(display-mode:standalone)").matches||navigator.standalone;
