@@ -32,7 +32,7 @@ const BOUTIQUE = {
     { niveau: 10, remise: 10, minimum: 50 }
   ],
 
-  categories: ["Boosters", "Coffrets", "Cartes à l'unité", "Accessoires"],
+  categories: ["Static", "Mousseux", "Weed", "Frozen", "Promotion"],
 
   produits: [
     {
