@@ -38,28 +38,28 @@ const BOUTIQUE = {
     {
       id: 1, nom: "Static Tropicana", categorie: "Static",
       description: "Static Tropicana CBD.",
-      photo: "photos/static-tropicana.jpg", badge: "Static", disponible: true,
+      photo: "photos/static-tropicana-2.jpg", badge: "Static", disponible: true,
       formats: [{ nom: "1,5 g", prix: 20 }, { nom: "4 g", prix: 50 }, { nom: "10 g", prix: 120 }],
       details: { "Catégorie": "Static", "Produit": "CBD" }
     },
     {
       id: 2, nom: "Pistachio", categorie: "Mousseux",
       description: "Mousseux Pistachio CBD.",
-      photo: "photos/pistachio.jpg", badge: "Mousseux", disponible: true,
+      photo: "photos/pistachio-2.jpg", badge: "Mousseux", disponible: true,
       formats: [{ nom: "4 g", prix: 20 }, { nom: "10 g", prix: 50 }, { nom: "20 g", prix: 80 }],
       details: { "Catégorie": "Mousseux", "Produit": "CBD" }
     },
     {
       id: 3, nom: "Omerta", categorie: "Mousseux",
       description: "Omerta Premium Mousse California CBD.",
-      photo: "photos/omerta.jpg", badge: "Premium Mousse", disponible: true,
+      photo: "photos/omerta-2.jpg", badge: "Premium Mousse", disponible: true,
       formats: [{ nom: "4 g", prix: 20 }, { nom: "10 g", prix: 50 }, { nom: "20 g", prix: 80 }],
       details: { "Catégorie": "Mousseux", "Produit": "CBD" }
     },
     {
       id: 4, nom: "White Kush", categorie: "Weed",
       description: "White Kush CBD. Prix à confirmer.",
-      photo: "photos/white-kush.jpg", badge: "CBD", disponible: false,
+      photo: "photos/white-kush-2.jpg", badge: "CBD", disponible: false,
       formats: [{ nom: "Prix à confirmer", prix: 0 }],
       details: { "Catégorie": "Weed", "Produit": "CBD" }
     },
